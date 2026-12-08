@@ -81,3 +81,22 @@ Vollständiger, offline-fähiger Regelbegleiter für **John Company Second Editi
 
 Das Spiel John Company Second Edition ist © Cole Wehrle / Wehrlegig Games.  
 Diese App ist ein inoffizieller Regelbegleiter für den privaten Gebrauch.
+
+## 🍎 Überarbeitung nach Apple HIG / WWDC (Version 3)
+
+- **Vollbild auf dem iPhone:** Status-Leiste `black-translucent`, Safe Areas (Notch, Home-Indikator) für Kopfleiste, Tab-Leiste, Sheets und Startbildschirm
+- **Typografie:** SF (System) für Bedienelemente, New York (`ui-serif`) für Überschriften; **Dynamic Type** über `-apple-system-body`; keine Texte unter 11 pt
+- **Navigation:** Tab-Leiste mit SF-Symbol-ähnlichen Linien-Icons statt Emojis, 49 pt hoch, Material-Blur; Zurück/Weiter am Kartenende; schwebender Button entfernt (Phasen-Sprung in der Kopfleiste)
+- **Bedienung:** alle Tipp-Ziele ≥ 44 pt, gefüllte Buttons in Satzschreibweise, Sheets mit Griff und Wischen zum Schließen, Kantenwischen (System-Geste) löst keine Navigation aus
+- **Erscheinungsbild:** „Automatisch / Hell / Dunkel“ – folgt standardmäßig dem iPhone
+- **Barrierefreiheit:** Rollen/ARIA für Tabs und Akkordeons, Fokusring, `prefers-reduced-motion`
+- **PWA:** App-Icons (180/192/512 px) wurden ergänzt, Manifest mit `id`/`scope`, Service Worker v3 (HTML netzwerk-zuerst, Assets cache-zuerst)
+- **Fehlerbehebung:** Der Phasen-Sprung-Button war außerhalb des Spielführers sichtbar – jetzt korrekt ausgeblendet
+
+### Version 3.1
+- Original-Icons (Cover-Motiv) eingebunden und auf 180/192/512 px skaliert; Akzentfarben an Cover-Rot und Gold angepasst
+- iOS-Startbildschirme (`splash/`, 11 iPhone-Größen) – bitte den Ordner mit hochladen
+- Abgleich mit dem Regelheft (Aug. 2023): Erfolgstest-Referenz korrigiert (Ermattung wirkt nur beim Personalabbau), Erfolgschancen, Dividendenkosten und Drei-Sturm-Regel ergänzt
+
+### Version 3.2 – Abgleich mit Regelheft und Errata (21.08.2023)
+Korrigiert bzw. ergänzt: Ehegatten-Rabatte, Prestige-Karten (nehmen oder abwerfen), Vorsitzwahl (3 von 5 Anteilen), Schuldenaufnahme, Kommandanten-Ernennung, Handel treiben, Einsatz (Stärke der Region, Zielwahl, Beuteverteilung), Gouverneur/General-Gouverneur, Parlament (Abstimmungsablauf, Politikwahl, Ablehnung), Schlusswertung (Macht-Belohnung inkl. Machtleiste und Gleichstandsregeln), Firmen (Bankett-Strategie, Übernahme, Anrüchige Firmen), Einheimische Krisen (Rebellion/Invasion, Reiche, Imperiale Ambition), Kettenreaktion/Schreiberverlust, Phase III in Runde 1.

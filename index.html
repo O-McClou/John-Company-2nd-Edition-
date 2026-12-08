@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>John Company 2E</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="John Company">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0502">
+<meta name="theme-color" content="#f4ead0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a110a" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icon.png">
 <style>
 :root{
   --bg:#f4ead0;--bg2:#ede0be;--surface:#fdf8ee;--surface2:#f8f0de;
@@ -42,7 +46,7 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
   padding-left:env(safe-area-inset-left);
   padding-right:env(safe-area-inset-right);
   display:flex;flex-direction:column}
-.f-cin{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+.f-cin{font-family:var(--serif)}
 
 /* ══ WELCOME ══ */
 #W{display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -54,8 +58,8 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
 .w-seal{width:82px;height:82px;border-radius:50%;background:linear-gradient(145deg,#5a3808,#b8842a,#7a5818);
   display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:2.2rem;
   box-shadow:0 6px 24px rgba(122,88,24,.45),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 5px rgba(184,132,42,.1)}
-.w-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:1.75rem;font-weight:700;color:var(--ink);letter-spacing:3px;line-height:1.1}
-.w-sub{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.68rem;color:var(--gold-d);letter-spacing:4px;margin-top:5px;text-transform:uppercase}
+.w-title{font-family:var(--serif);font-size:1.75rem;font-weight:700;color:var(--ink);letter-spacing:3px;line-height:1.1}
+.w-sub{font-family:var(--serif);font-size:.68rem;color:var(--gold-d);letter-spacing:4px;margin-top:5px;text-transform:uppercase}
 .w-line{display:flex;align-items:center;gap:10px;width:100%;max-width:300px;margin:18px auto}
 .w-line::before,.w-line::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .w-desc{font-size:.95rem;color:var(--ink3);font-style:italic;max-width:280px;margin:0 auto 24px;line-height:1.6}
@@ -63,7 +67,7 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
 .w-start-btn{display:block;width:100%;max-width:340px;padding:15px 20px;
   background:linear-gradient(150deg,var(--gold-d),var(--gold-l) 50%,var(--gold-d));
   color:#fff;border:none;border-radius:var(--r);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:1rem;font-weight:700;letter-spacing:1px;cursor:pointer;
   box-shadow:0 4px 18px rgba(122,88,24,.45);margin:0 auto 16px;
   text-align:center;text-transform:uppercase}
@@ -76,7 +80,7 @@ body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(
 .w-sec-btn:active{background:var(--bg2)}
 .w-sec-ic{font-size:1.3rem;flex-shrink:0}
 .w-sec-body{flex:1}
-.w-sec-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.88rem;font-weight:700;color:var(--ink)}
+.w-sec-title{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--ink)}
 .w-sec-desc{font-size:.8rem;color:var(--ink3);margin-top:1px}
 .w-dm{position:absolute;top:16px;right:16px}
 
@@ -98,13 +102,13 @@ header{background:linear-gradient(180deg,#0a0502,#180e08,#1e1208);
   transition:transform .13s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
 .h-logo:active{transform:scale(.88);box-shadow:0 0 0 3px rgba(212,168,69,.45)}
 .h-text{flex:1;min-width:0}
-.h-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.h-title{font-family:var(--serif);
   font-size:.78rem;font-weight:700;color:#f2ead8;letter-spacing:.8px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-phase{font-size:.72rem;color:var(--gold-l);margin-top:1px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* A4: Kompakt-Badge als funktionaler Toggle-Button – immer sichtbar */
-.kompakt-badge{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.kompakt-badge{font-family:var(--serif);
   font-size:.58rem;background:rgba(184,132,42,.14);color:rgba(212,168,69,.85);
   padding:3px 8px;border-radius:3px;font-weight:700;letter-spacing:.4px;
   display:inline-flex;align-items:center;gap:3px;
@@ -127,7 +131,7 @@ body.kompakt .h-mode{border-color:rgba(184,132,42,.65);background:rgba(184,132,4
 .h-dm:active{background:rgba(184,132,42,.12)}
 .h-menu{background:transparent;border:1px solid rgba(184,132,42,.35);color:var(--gold-l);
   padding:0 9px;height:36px;border-radius:4px;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.72rem;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .h-menu:active{background:rgba(184,132,42,.12)}
 /* A1: Header-Chips-Row */
@@ -159,12 +163,12 @@ body.kompakt .h-mode{border-color:rgba(184,132,42,.65);background:rgba(184,132,4
 .guide-nav.hidden{display:none !important}
 .nav-btn{background:transparent;border:1px solid rgba(184,132,42,.4);color:#d4a845;
   padding:9px 14px;border-radius:var(--r-s);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.78rem;cursor:pointer;min-height:42px;white-space:nowrap}
 .nav-btn:active{background:rgba(184,132,42,.1)}
 .nav-btn:disabled{opacity:.35;cursor:not-allowed}
 .nav-info{flex:1;text-align:center}
-.nav-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.74rem;color:var(--gold-l);letter-spacing:.5px}
+.nav-lbl{font-family:var(--serif);font-size:.74rem;color:var(--gold-l);letter-spacing:.5px}
 .nav-prog{height:2px;background:#2a1a08;border-radius:1px;margin:4px 0}
 .nav-prog-fill{height:100%;background:var(--gold);border-radius:1px;transition:width .3s}
 .nav-next{font-size:.6rem;color:rgba(184,132,42,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -172,7 +176,7 @@ body.kompakt .h-mode{border-color:rgba(184,132,42,.65);background:rgba(184,132,4
 /* A2: Großer Weiter-Button */
 #nb-next{background:linear-gradient(150deg,var(--gold-d),var(--gold-l) 50%,var(--gold-d));
   color:#fff;border:none;border-radius:var(--r-s);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.82rem;font-weight:700;letter-spacing:.6px;
   min-height:52px;padding:6px 14px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -188,7 +192,7 @@ body.kompakt .h-mode{border-color:rgba(184,132,42,.65);background:rgba(184,132,4
   width:100%;min-height:52px;margin-top:14px;
   background:linear-gradient(150deg,var(--gold-d),var(--gold-l) 50%,var(--gold-d));
   color:#fff;border:none;border-radius:var(--r-s);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.88rem;font-weight:700;letter-spacing:.7px;cursor:pointer;
   box-shadow:0 4px 18px rgba(122,88,24,.45);text-transform:uppercase;
   transition:transform .12s}
@@ -208,7 +212,7 @@ body.kompakt .h-mode{border-color:rgba(184,132,42,.65);background:rgba(184,132,4
   position:relative;transition:background .15s;min-height:var(--tabbar-h)}
 .tab-btn:active{background:rgba(184,132,42,.06)}
 .tab-btn .t-ic{font-size:1.1rem;line-height:1}
-.tab-btn .t-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.tab-btn .t-lbl{font-family:var(--serif);
   font-size:.58rem;letter-spacing:.5px;color:rgba(184,132,42,.45);transition:color .2s}
 .tab-btn.active .t-lbl{color:var(--gold-l)}
 .tab-btn .t-dot{width:4px;height:4px;border-radius:50%;background:var(--gold-l);
@@ -234,11 +238,11 @@ body.kompakt .h-mode{border-color:rgba(184,132,42,.65);background:rgba(184,132,4
 @keyframes su{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ══ TYPOGRAPHY ══ */
-h3{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.86rem;
+h3{font-family:var(--serif);font-size:.86rem;
   font-weight:700;color:var(--green);margin:14px 0 6px;
   padding-bottom:4px;border-bottom:1px solid var(--border-s)}
 h3:first-child{margin-top:0}
-h4{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.76rem;
+h4{font-family:var(--serif);font-size:.76rem;
   font-weight:600;color:var(--gold-d);margin:10px 0 4px;letter-spacing:.5px}
 p{font-size:1rem;line-height:1.6;margin-bottom:7px;color:var(--ink2)}
 p:last-child{margin-bottom:0}
@@ -254,7 +258,7 @@ ol li{padding:6px 0 6px 28px;font-size:1rem;line-height:1.6;color:var(--ink2);po
 ol li::before{content:counter(step);position:absolute;left:0;width:19px;height:19px;
   background:linear-gradient(145deg,var(--gold),var(--gold-d));color:#fff;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.6rem;font-weight:700;top:6px}
+  font-family:var(--serif);font-size:.6rem;font-weight:700;top:6px}
 .smtxt{font-size:.82rem;color:var(--ink3);font-style:italic}
 
 /* ══ INFO BOXES ══ */
@@ -271,17 +275,17 @@ ol li::before{content:counter(step);position:absolute;left:0;width:19px;height:1
 .box-b strong{color:#050f1c}
 .box-action{background:linear-gradient(135deg,#fef8e8,#f8edbe);border:1px solid var(--gold);border-left:4px solid var(--gold-l);
   color:#3a2400;border-radius:var(--r-s);padding:10px 12px;margin:7px 0;font-size:.88rem;line-height:1.6}
-.box-action-lbl{display:block;font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.box-action-lbl{display:block;font-family:var(--serif);
   font-size:.58rem;font-weight:700;letter-spacing:1.5px;color:var(--gold-d);margin-bottom:4px}
 .box-action strong{color:#1c0e00;font-weight:600}
 .box-rule{background:var(--blue-bg);border:1px solid var(--blue);border-left:4px solid var(--blue-l);
   color:#0a1e38;font-size:.85rem;border-radius:var(--r-s);padding:10px 12px;margin:7px 0;line-height:1.6}
-.box-rule-lbl{display:block;font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.box-rule-lbl{display:block;font-family:var(--serif);
   font-size:.58rem;font-weight:700;letter-spacing:1.5px;color:var(--blue-l);margin-bottom:4px}
 .box-rule strong{color:#050f1c;font-weight:600}
 .box-except{background:#fff0ee;border:1px solid var(--red);border-left:4px solid var(--red-l);
   color:#5a0808;border-radius:var(--r-s);padding:10px 12px;margin:7px 0;font-size:.88rem;line-height:1.6}
-.box-except-lbl{display:block;font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.box-except-lbl{display:block;font-family:var(--serif);
   font-size:.58rem;font-weight:700;letter-spacing:1.5px;color:var(--red-l);margin-bottom:4px}
 .box-except strong{color:#380000;font-weight:600}
 body.kompakt .box-except{display:block!important}
@@ -290,7 +294,7 @@ body.kompakt .box-except{display:block!important}
 .dt{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-s);overflow:hidden;margin:7px 0}
 .dt-row{display:flex;border-bottom:1px solid var(--border-s)}
 .dt-row:last-child{border-bottom:none}
-.dt-k{background:var(--bg2);min-width:48px;padding:7px 5px;font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.dt-k{background:var(--bg2);min-width:48px;padding:7px 5px;font-family:var(--serif);
   font-size:.72rem;font-weight:700;text-align:center;border-right:1px solid var(--border-s);flex-shrink:0;
   display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .dt-v{padding:7px 10px;font-size:.87rem;color:var(--ink2);flex:1;line-height:1.4;display:flex;align-items:center}
@@ -304,7 +308,7 @@ body.kompakt .box-except{display:block!important}
 /* ══ ACCORDION ══ */
 .acc{border:1px solid var(--border);border-radius:var(--r-s);margin-bottom:5px;overflow:hidden;background:var(--surface2)}
 .acc-hd{padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.8rem;
+  font-family:var(--serif);font-size:.8rem;
   color:var(--ink);user-select:none;min-height:42px;gap:7px}
 .acc-hd:active{background:var(--bg2)}
 .acc-hd .ic{color:var(--gold);font-size:.68rem;transition:transform .22s;flex-shrink:0}
@@ -319,7 +323,7 @@ body.kompakt .box-except{display:block!important}
 
 /* ══ BUTTONS ══ */
 .btn{display:block;width:100%;padding:11px 14px;border:none;border-radius:var(--r-s);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.78rem;
+  font-family:var(--serif);font-size:.78rem;
   font-weight:700;letter-spacing:.7px;cursor:pointer;text-align:center;
   transition:all .15s;box-shadow:0 2px 8px rgba(0,0,0,.15);text-transform:uppercase;
   margin-bottom:7px;min-height:44px}
@@ -336,7 +340,7 @@ body.kompakt .box-except{display:block!important}
 .btn-final{display:flex;align-items:center;justify-content:center;gap:7px;
   background:linear-gradient(135deg,var(--red),var(--red-l));
   color:#fff;border:none;border-radius:var(--r-s);padding:11px 14px;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.76rem;font-weight:700;letter-spacing:.7px;cursor:pointer;text-transform:uppercase;
   box-shadow:0 3px 14px rgba(122,24,24,.5);animation:pulse 2s ease-in-out infinite;
   margin:7px 0;width:100%;min-height:44px}
@@ -352,7 +356,7 @@ body.kompakt .box-except{display:block!important}
 .chbtn.active{border-color:var(--red);background:var(--red-bg)}
 .chbtn-ic{font-size:1.4rem;flex-shrink:0;width:30px;text-align:center}
 .chbtn-body{flex:1}
-.chbtn-t{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.2}
+.chbtn-t{font-family:var(--serif);font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.2}
 .chbtn-s{font-size:.79rem;color:var(--ink3);margin-top:2px;font-style:italic;line-height:1.3}
 .chbtn-ar{color:var(--gold);font-size:.9rem;flex-shrink:0}
 
@@ -371,12 +375,12 @@ body.kompakt .box-except{display:block!important}
   padding:12px 14px 10px;margin-bottom:7px;
   box-shadow:0 3px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(212,168,69,.1)}
 .scl-header{display:flex;align-items:baseline;gap:5px;margin-bottom:2px;flex-wrap:wrap}
-.scl-phase{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.scl-phase{font-family:var(--serif);
   font-size:.65rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:700}
 .scl-dot{color:rgba(184,132,42,.45);font-size:.68rem}
-.scl-title-txt{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.85rem;color:#f5ead5;font-weight:600}
+.scl-title-txt{font-family:var(--serif);font-size:.85rem;color:#f5ead5;font-weight:600}
 .scl-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(184,132,42,.35),transparent);margin:7px 0 8px}
-.scl-label{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.scl-label{font-family:var(--serif);
   font-size:.6rem;letter-spacing:1.5px;color:rgba(184,132,42,.55);text-transform:uppercase;margin-bottom:6px}
 .step-cl{list-style:none;padding:0;margin:0}
 .step-cl li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;
@@ -399,7 +403,7 @@ body.kompakt .details-section.hidden{display:none}
 body.kompakt .details-toggle{display:flex;align-items:center;gap:7px;
   color:var(--ink3);border:1px dashed rgba(184,132,42,.3);border-radius:var(--r-s);
   padding:7px 12px;cursor:pointer;background:transparent;width:100%;margin-bottom:7px;
-  font-size:.78rem;font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;transition:all .18s}
+  font-size:.78rem;font-family:var(--serif);transition:all .18s}
 body.kompakt .details-toggle:active{background:rgba(184,132,42,.06)}
 body.kompakt .details-toggle.open{border-color:rgba(184,132,42,.45);color:var(--ink2)}
 .dt-txt{flex:1;text-align:left}
@@ -409,7 +413,7 @@ body.kompakt .details-toggle.open{border-color:rgba(184,132,42,.45);color:var(--
 /* Geführter Modus Button – nur in Vollständig */
 .guided-trigger-btn{display:flex;align-items:center;gap:7px;background:transparent;
   border:1px dashed rgba(184,132,42,.35);color:var(--gold-d);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.74rem;letter-spacing:.5px;padding:6px 12px;border-radius:var(--r-s);
   cursor:pointer;width:100%;margin-bottom:7px;transition:all .18s}
 .guided-trigger-btn:active{background:rgba(184,132,42,.07)}
@@ -431,10 +435,10 @@ body.kompakt .kompakt-hide{display:none!important}
 /* ══ STEP BADGE ══ */
 .step-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:5px}
 .step-num{background:linear-gradient(145deg,var(--gold-d),var(--gold));color:#fff;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.75rem;
+  font-family:var(--serif);font-size:.75rem;
   font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.5px}
-.step-phase{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.75rem;letter-spacing:1.5px;color:var(--gold-d);text-transform:uppercase}
-.step-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:1.2rem;
+.step-phase{font-family:var(--serif);font-size:.75rem;letter-spacing:1.5px;color:var(--gold-d);text-transform:uppercase}
+.step-title{font-family:var(--serif);font-size:1.2rem;
   font-weight:700;color:var(--red);margin-bottom:12px;line-height:1.2}
 
 /* ══ COMBAT BOX ══ */
@@ -442,7 +446,7 @@ body.kompakt .kompakt-hide{display:none!important}
   border-radius:var(--r-s);padding:12px;margin:7px 0;color:#f5e8e8}
 .cb-row{display:flex;gap:8px;margin-bottom:7px;align-items:flex-start}
 .cb-row:last-child{margin-bottom:0}
-.cb-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.66rem;
+.cb-lbl{font-family:var(--serif);font-size:.66rem;
   letter-spacing:1px;color:var(--gold-l);flex-shrink:0;min-width:72px;margin-top:2px}
 .cb-val{font-size:.88rem;line-height:1.45;color:#fde8d8}
 .cb-val strong{color:#ffc06a}
@@ -457,13 +461,13 @@ body.kompakt .kompakt-hide{display:none!important}
 .loss-steps ol li:last-child{border-bottom:none;padding-bottom:3px}
 .loss-steps ol li::before{content:counter(ls);position:absolute;left:0;top:11px;width:24px;height:24px;
   background:rgba(180,55,25,.72);border-radius:50%;border:2px solid rgba(255,160,100,.75);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.7rem;
+  font-family:var(--serif);font-size:.7rem;
   font-weight:700;color:#fff;line-height:22px;text-align:center}
 .loss-steps ol li strong{color:#ffd0a8;font-weight:700}
 
 /* ══ BADGES ══ */
 .badge{display:inline-flex;align-items:center;border-radius:3px;padding:1px 5px;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.6rem;font-weight:700;letter-spacing:.3px;margin-left:4px;vertical-align:middle}
+  font-family:var(--serif);font-size:.6rem;font-weight:700;letter-spacing:.3px;margin-left:4px;vertical-align:middle}
 .bg2{background:var(--blue-l);color:#d0e8f8}
 .bo{background:var(--gold-d);color:#f0e4c8}
 .bd{background:var(--green-l);color:#d8ecc8}
@@ -476,12 +480,12 @@ body.kompakt .kompakt-hide{display:none!important}
 
 /* ══ TRAIL ══ */
 .trail{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:8px}
-.trail-i{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.6rem;letter-spacing:.8px;color:var(--gold-d);white-space:nowrap}
+.trail-i{font-family:var(--serif);font-size:.6rem;letter-spacing:.8px;color:var(--gold-d);white-space:nowrap}
 .trail-sep{color:var(--gold);font-size:.57rem}
 
 /* ══ CRISIS BADGE ══ */
 .crisis-badge{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-s);
-  padding:6px 11px;font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  padding:6px 11px;font-family:var(--serif);
   font-size:.73rem;letter-spacing:.7px;font-weight:700;margin-bottom:10px}
 .cr-reb{background:linear-gradient(135deg,#2e0808,#4a1010);color:#fde8e8;border:1px solid #7a3030}
 .cr-inv{background:linear-gradient(135deg,#08083a,#101060);color:#d8d8ff;border:1px solid #303080}
@@ -489,14 +493,14 @@ body.kompakt .kompakt-hide{display:none!important}
 
 /* ══ EVENT COUNTER ══ */
 .ev-cnt{background:var(--red);color:#fde8e8;border-radius:20px;padding:3px 12px;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.66rem;
+  font-family:var(--serif);font-size:.66rem;
   font-weight:600;letter-spacing:1px;display:inline-block;margin-bottom:8px}
 .ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
 .ev-tile{background:var(--surface);border:1px solid var(--border-s);border-radius:var(--r-s);
   padding:8px 9px;cursor:pointer;transition:all .15s}
 .ev-tile:active{transform:scale(.97);border-color:var(--gold)}
 .ev-tile-ic{font-size:1.2rem;margin-bottom:2px}
-.ev-tile-n{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.7rem;font-weight:700;color:var(--ink)}
+.ev-tile-n{font-family:var(--serif);font-size:.7rem;font-weight:700;color:var(--ink)}
 .ev-tile-d{font-size:.69rem;color:var(--ink3);margin-top:1px;line-height:1.25}
 
 /* ══ PRESIDENT BLOCKS ══ */
@@ -509,10 +513,10 @@ body.kompakt .kompakt-hide{display:none!important}
 .pres-cb.open .pres-cb-hd{background:rgba(184,132,42,.06);border-bottom:1px solid var(--border-s)}
 .pres-cb-num{width:22px;height:22px;border-radius:50%;
   background:linear-gradient(145deg,var(--gold-d),var(--gold));color:#fff;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .pres-cb-info{flex:1}
-.pres-cb-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.83rem;font-weight:700;color:var(--ink)}
+.pres-cb-title{font-family:var(--serif);font-size:.83rem;font-weight:700;color:var(--ink)}
 .pres-cb-hint{font-size:.74rem;color:var(--ink3);margin-top:1px;font-style:italic}
 .pres-cb-done{background:rgba(184,132,42,.1);border:1px solid rgba(184,132,42,.3);color:var(--gold);
   width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.9rem;flex-shrink:0;
@@ -528,12 +532,12 @@ body.kompakt .kompakt-hide{display:none!important}
 
 /* ══ REFERENZ TAB ══ */
 /* Referenz uses same styles as old QR overlay, but inline */
-#panel-ref h2{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+#panel-ref h2{font-family:var(--serif);
   font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:12px}
 .ref-search-wrap{position:relative;margin-bottom:12px}
 .ref-search{width:100%;padding:8px 10px 8px 30px;background:var(--surface2);
   border:1px solid var(--border);border-radius:var(--r-s);
-  font-family:Georgia,serif;font-size:.88rem;color:var(--ink);outline:none;transition:border-color .2s}
+  font-family:var(--sans);font-size:1rem;color:var(--ink);outline:none;transition:border-color .2s}
 .ref-search:focus{border-color:var(--gold-d)}
 .ref-search::placeholder{color:var(--ink3);font-style:italic}
 .ref-search-ic{position:absolute;left:9px;top:50%;transform:translateY(-50%);
@@ -542,7 +546,7 @@ body.kompakt .kompakt-hide{display:none!important}
   overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
 .ref-tabs::-webkit-scrollbar{display:none}
 .ref-tab{background:transparent;border:none;border-bottom:2px solid transparent;
-  color:rgba(184,132,42,.55);font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  color:rgba(184,132,42,.55);font-family:var(--serif);
   font-size:.7rem;letter-spacing:.5px;padding:7px 11px 6px;cursor:pointer;
   white-space:nowrap;transition:all .16s;flex-shrink:0}
 .ref-tab:active{background:rgba(184,132,42,.05)}
@@ -555,12 +559,12 @@ body.kompakt .kompakt-hide{display:none!important}
 .ref-item.hidden-by-search{display:none}
 
 /* ══ STRATEGIE TAB ══ */
-#panel-strategy .sec-head{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+#panel-strategy .sec-head{font-family:var(--serif);
   font-size:.62rem;letter-spacing:2px;color:var(--gold-d);text-transform:uppercase;
   margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border-s)}
 .money-sphere{background:var(--surface);border:1px solid var(--border-s);border-radius:var(--r);
   padding:12px 13px;margin-bottom:8px}
-.ms-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;font-size:.85rem;
+.ms-title{font-family:var(--serif);font-size:.85rem;
   font-weight:700;color:var(--ink);margin-bottom:5px}
 .ms-sub{font-size:.82rem;color:var(--ink3);margin-bottom:7px;font-style:italic}
 .ms-list{list-style:none;padding:0;margin:0}
@@ -578,7 +582,7 @@ body.kompakt .kompakt-hide{display:none!important}
 .strat-money-tag{display:inline-flex;align-items:center;gap:4px;
   font-size:.7rem;background:rgba(184,132,42,.12);color:var(--gold-d);
   border-radius:10px;padding:2px 8px;margin:3px 0 6px;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+  font-family:var(--serif)}
 /* Geldfluss table */
 .gf-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
   border-radius:var(--r-s);margin:8px 0;
@@ -588,13 +592,13 @@ body.kompakt .kompakt-hide{display:none!important}
 .gf-wrap::-webkit-scrollbar-track{background:transparent}
 .gf-table{width:100%;min-width:480px;border-collapse:collapse;margin:0;font-size:.8rem}
 .gf-table th{background:rgba(184,132,42,.12);color:var(--gold-d);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.7rem;letter-spacing:.5px;padding:6px 9px;text-align:left;font-weight:700;
   border-bottom:1px solid var(--border);white-space:nowrap}
 .gf-table td{padding:6px 9px;color:var(--ink2);border-bottom:1px solid var(--border-s);
   vertical-align:top;word-break:break-word;overflow-wrap:break-word;hyphens:auto}
 .gf-table tr:last-child td{border-bottom:none}
-.gf-table .gf-phase{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.gf-table .gf-phase{font-family:var(--serif);
   font-size:.7rem;color:var(--gold-d);font-weight:700;white-space:nowrap}
 .gf-in{color:var(--green-l)}
 .gf-out{color:var(--red-l)}
@@ -603,12 +607,12 @@ body.kompakt .kompakt-hide{display:none!important}
 #panel-settings h3{margin-top:14px}
 .settings-group{background:var(--surface);border:1px solid var(--border-s);border-radius:var(--r);
   padding:13px 14px;margin-bottom:10px}
-.settings-group-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.settings-group-lbl{font-family:var(--serif);
   font-size:.62rem;letter-spacing:2px;color:var(--gold-d);text-transform:uppercase;
   margin-bottom:10px}
 .tog-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
 .tog-row{display:flex;align-items:center;gap:8px;padding:5px 0}
-.tog-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.tog-lbl{font-family:var(--serif);
   font-size:.82rem;color:var(--ink2);flex:1;cursor:pointer}
 .tog{position:relative;width:38px;height:21px;flex-shrink:0}
 .tog input{opacity:0;width:0;height:0}
@@ -627,13 +631,13 @@ body.kompakt .kompakt-hide{display:none!important}
 .mode-btn.active{border-color:var(--gold);background:rgba(184,132,42,.08)}
 .mode-btn-ic{font-size:1.2rem;flex-shrink:0}
 .mode-btn-body{flex:1}
-.mode-btn-t{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.mode-btn-t{font-family:var(--serif);
   font-size:.86rem;font-weight:700;color:var(--ink)}
 .mode-btn-d{font-size:.78rem;color:var(--ink3);margin-top:1px}
 .mode-btn .mode-check{font-size:.9rem;color:var(--gold);flex-shrink:0;opacity:0}
 .mode-btn.active .mode-check{opacity:1}
 .active-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.a-chip{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.a-chip{font-family:var(--serif);
   font-size:.68rem;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:12px;border:1px solid transparent}
 .chip-r1{background:rgba(122,88,24,.22);color:#d4a845;border-color:rgba(184,132,42,.4)}
 .chip-dr{background:rgba(14,42,72,.3);color:#6aa8d8;border-color:rgba(26,64,112,.5)}
@@ -651,22 +655,22 @@ body.kompakt .kompakt-hide{display:none!important}
   box-shadow:var(--shadow-l);animation:slideUp .22s cubic-bezier(.25,.46,.45,.94)}
 @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .overlay-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.overlay-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.overlay-title{font-family:var(--serif);
   font-size:.95rem;font-weight:700;color:var(--ink)}
 .overlay-close{background:transparent;border:1px solid rgba(184,132,42,.35);color:var(--ink3);
   padding:5px 10px;border-radius:4px;font-size:.74rem;cursor:pointer;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+  font-family:var(--serif)}
 .overlay-close:active{background:rgba(184,132,42,.08)}
 /* Phase jump list */
 .pj-phase-section{margin-bottom:12px}
-.pj-phase-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.pj-phase-lbl{font-family:var(--serif);
   font-size:.62rem;letter-spacing:2px;color:var(--gold-d);text-transform:uppercase;
   margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border-s)}
 .pj-steps{display:flex;flex-direction:column;gap:4px}
 .pj-step-btn{display:flex;align-items:center;justify-content:space-between;
   padding:10px 12px;background:var(--surface2);border:1px solid var(--border-s);
   border-radius:var(--r-s);cursor:pointer;text-align:left;min-height:44px;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.84rem;color:var(--ink)}
 .pj-step-btn:active{background:var(--bg2);border-color:var(--gold)}
 .pj-step-btn .ar{color:var(--gold);font-size:.8rem}
@@ -681,13 +685,13 @@ body.kompakt .kompakt-hide{display:none!important}
   padding:18px 16px 24px;box-shadow:var(--shadow-l);
   animation:slideUp .22s cubic-bezier(.25,.46,.45,.94)}
 .guided-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.guided-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.guided-title{font-family:var(--serif);
   font-size:.76rem;letter-spacing:1px;color:var(--gold-d);text-transform:uppercase}
-.guided-counter{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.guided-counter{font-family:var(--serif);
   font-size:.7rem;color:var(--gold);background:rgba(184,132,42,.11);padding:2px 9px;border-radius:12px}
 .guided-exit{background:transparent;border:1px solid rgba(184,132,42,.28);color:var(--ink3);
   padding:4px 9px;border-radius:4px;font-size:.7rem;cursor:pointer;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+  font-family:var(--serif)}
 .guided-exit:active{background:rgba(184,132,42,.07)}
 .guided-item-card{background:linear-gradient(160deg,#1c1004,#241808);
   border:1px solid rgba(184,132,42,.28);border-radius:var(--r-s);
@@ -701,7 +705,7 @@ body.kompakt .kompakt-hide{display:none!important}
 .guided-done-btn{width:100%;padding:12px;
   background:linear-gradient(150deg,var(--gold-d),var(--gold-l) 50%,var(--gold-d));
   border:none;border-radius:var(--r-s);
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.84rem;font-weight:700;letter-spacing:.7px;color:#fff;cursor:pointer;
   box-shadow:0 2px 10px rgba(122,88,24,.38);text-transform:uppercase}
 .guided-done-btn:active{transform:scale(.97)}
@@ -764,20 +768,20 @@ body.dark .gf-table td{color:var(--ink2)}
   border-radius:var(--r);padding:22px 20px 18px;width:100%;max-width:340px;
   box-shadow:0 8px 40px rgba(0,0,0,.55);animation:slideUp .2s cubic-bezier(.25,.46,.45,.94)}
 .cm-icon{font-size:1.6rem;text-align:center;margin-bottom:10px}
-.cm-title{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.cm-title{font-family:var(--serif);
   font-size:1.05rem;font-weight:700;color:var(--ink);text-align:center;margin-bottom:6px}
 .cm-desc{font-size:.83rem;color:var(--ink3);text-align:center;line-height:1.55;margin-bottom:18px}
 .cm-desc strong{color:var(--green-l)}
 .cm-actions{display:flex;gap:8px}
 .cm-cancel{flex:1;padding:11px;border:1.5px solid var(--border);background:transparent;
   border-radius:var(--r-s);color:var(--ink2);cursor:pointer;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.82rem;font-weight:700;transition:all .15s}
 .cm-cancel:active{background:var(--bg2)}
 .cm-confirm{flex:1;padding:11px;border:none;
   background:linear-gradient(150deg,#1a0e08,#2c1808);
   border-radius:var(--r-s);color:#f2ead8;cursor:pointer;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   font-size:.82rem;font-weight:700;letter-spacing:.4px;transition:all .15s}
 .cm-confirm:active{transform:scale(.97)}
 body.dark .cm-sheet{background:var(--surface)}
@@ -813,7 +817,7 @@ body.dark .cm-sheet{background:var(--surface)}
 
 /* ══ A5: Welcome Quick-Settings ══ */
 .w-qs{width:100%;max-width:340px;margin:0 auto 18px}
-.w-qs-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.w-qs-lbl{font-family:var(--serif);
   font-size:.58rem;letter-spacing:2px;color:var(--gold-d);text-transform:uppercase;
   text-align:center;margin-bottom:8px}
 .w-qs-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -822,7 +826,7 @@ body.dark .cm-sheet{background:var(--surface)}
   border-radius:var(--r-s);cursor:pointer;transition:all .15s;user-select:none}
 .w-qs-tog.active{background:rgba(184,132,42,.1);border-color:rgba(184,132,42,.5)}
 .w-qs-tog:active{transform:scale(.97)}
-.w-qs-name{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.w-qs-name{font-family:var(--serif);
   font-size:.8rem;font-weight:700;color:var(--ink)}
 .w-qs-sl{width:34px;height:19px;border-radius:19px;background:#2a1a0a;
   border:1px solid #4a3a20;position:relative;transition:.25s;flex-shrink:0}
@@ -850,7 +854,7 @@ body.dark .w-qs-tog{background:var(--surface)}
 .scl-mark-all{background:transparent;border:1px dashed rgba(184,132,42,.35);
   color:rgba(184,132,42,.65);font-size:.68rem;font-style:italic;
   cursor:pointer;padding:4px 10px;border-radius:12px;margin:6px 0 0;
-  font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  font-family:var(--serif);
   transition:all .15s;display:block;flex:1;text-align:center}
 .scl-mark-all:active{background:rgba(184,132,42,.08);color:var(--gold-l)}
 .scl-hint{display:block;font-size:.7rem;color:rgba(184,132,42,.5);font-style:italic;
@@ -865,7 +869,7 @@ body.dark .w-qs-tog{background:var(--surface)}
 .storm-cnt-btn:active{transform:scale(.95);border-color:var(--gold);
   background:linear-gradient(160deg,#2a1808,#3e2410)}
 .storm-cnt-ic{font-size:2.1rem;line-height:1;color:var(--gold-l)}
-.storm-cnt-lbl{font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+.storm-cnt-lbl{font-family:var(--serif);
   font-size:.7rem;color:rgba(212,168,69,.7);letter-spacing:.4px}
 
 /* ══ #M / panel-guide – List-Optimierung für Regeltext ══ */
@@ -914,14 +918,94 @@ body.dark .w-qs-tog{background:var(--surface)}
   .guide-nav{max-width:none}
   .guide-nav .nav-inner{max-width:860px;margin:0 auto;padding:0 40px}
 }
+
+/* ══════════ HIG-LAYER (Apple Human Interface Guidelines) ══════════ */
+:root{--serif:ui-serif,'New York',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
+--accent:#a3122a;--r:14px;--r-s:10px;--header-h:44px;--tabbar-h:49px;
+--chrome:rgba(244,234,208,.86);--chrome-line:rgba(60,40,10,.25);--on-chrome:#1a0e04;--on-chrome-2:#6b5034}
+body.dark{--accent:#e8c060;--chrome:rgba(26,17,10,.86);--chrome-line:rgba(255,255,255,.18);--on-chrome:#f5ead5;--on-chrome-2:#a89070}
+html{font-size:106.25%;background:var(--bg);-webkit-text-size-adjust:100%}
+html:has(body.dark){background:#1a110a;color-scheme:dark}
+@supports (font:-apple-system-body){html{font:-apple-system-body}}
+body{font-family:var(--sans);padding-top:0;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+@supports (height:100dvh){html,body,#A{height:100dvh}}
+button,.acc-hd,.chbtn,.tab-btn,[onclick]{touch-action:manipulation;-webkit-touch-callout:none}
+button{font-family:var(--sans);-webkit-user-select:none;user-select:none}
+.tab-content{overscroll-behavior-y:contain}
+header,body.dark header{background:var(--chrome);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--chrome-line);padding-top:env(safe-area-inset-top)}
+.h-row1{padding:0 4px;gap:0;min-height:44px}
+.h-title{color:var(--on-chrome);font-size:1.0625rem;letter-spacing:0}
+.h-phase{color:var(--on-chrome-2);font-size:.8rem}
+.h-logo,.h-mode,.h-dm{width:44px;height:44px;border:0;background:transparent;border-radius:12px;box-shadow:none;color:var(--accent);padding:0}
+.h-logo:active,.h-mode:active,.h-dm:active{background:rgba(163,18,42,.12);transform:none}
+body.kompakt .h-mode{background:rgba(163,18,42,.16)}
+.h-dm.hidden{display:none}
+.ic,.t-ic svg{width:24px;height:24px;display:block;margin:auto}
+#header-chips-row{border-top:0;padding:0 16px 6px}
+.prog{height:2px;background:var(--chrome-line)}
+.prog-fill{background:var(--accent)}
+.tab-bar,body.dark .tab-bar{background:var(--chrome);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--chrome-line)}
+.tab-btn{color:var(--on-chrome-2);min-height:49px;padding:6px 0 3px;gap:2px}
+.tab-btn.active{color:var(--accent)}
+.tab-btn .t-lbl{font-family:var(--sans);font-size:.66rem;letter-spacing:0;color:inherit}
+.t-dot{display:none}
+.pj-fab{display:none!important}
+p,ul li,ol li{font-size:1rem}
+h3{font-size:1.06rem;color:var(--ink)}h4{font-size:.94rem}
+.step-title{font-size:1.55rem;line-height:1.15;margin-bottom:14px}
+.step-phase,.scl-phase,.badge,.a-chip,.trail-i,.box-action-lbl,.box-rule-lbl,.box-except-lbl,.scl-label,.settings-group-lbl,.pj-phase-lbl,.sec-head,.w-qs-lbl,.guided-title,.guided-counter,.scl-hint,.step-num{font-size:.75rem!important}
+.chbtn-s,.pres-cb-hint,.ev-tile-d,.mode-btn-d,.settings-hint,.smtxt,.w-sec-desc,.cb-tie,.ot-reset,.scl-reset,.scl-mark-all,.ref-tab,.ms-sub,.ms-list li,.gf-table td,.gf-table th{font-size:.82rem}
+.cb-lbl,.ev-tile-n,.pres-cb-title,.chbtn-t,.scl-title-txt,.step-cl li,.dt-v,.box-action,.box-rule,.box-except,.cl li,.acc-bd p,.acc-bd ul li{font-size:.95rem}
+.card,.money-sphere,.settings-group{border-radius:var(--r);box-shadow:none}
+.btn,.btn-final,.eoc-next-btn,.w-start-btn,.guided-done-btn,.cm-confirm,.cm-cancel{text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:1.0625rem;font-weight:600;min-height:50px;border-radius:14px;box-shadow:none;animation:none}
+.btn-p,.w-start-btn,.eoc-next-btn,.guided-done-btn{background:var(--accent);color:#fff}
+body.dark .btn-p,body.dark .w-start-btn,body.dark .eoc-next-btn,body.dark .guided-done-btn{color:#1a110a}
+.btn-d,.cm-confirm{background:var(--ink);color:var(--bg)}
+.btn-r,.btn-final{background:var(--red-l);color:#fff}.btn-g{background:var(--green-l);color:#fff}.btn-b{background:var(--blue-l);color:#fff}
+.eoc-next-btn .eoc-lbl-main{font-size:1.0625rem;letter-spacing:0}.eoc-next-btn .eoc-lbl-sub{font-size:.8rem;font-style:normal}
+.eoc-row{display:flex;gap:10px;margin-top:14px}.eoc-row .eoc-next-btn{margin-top:0;flex:1}
+.eoc-prev-btn{width:54px;min-height:50px;border:0;border-radius:14px;background:var(--surface2);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.eoc-prev-btn:disabled{opacity:.35}
+.acc-hd{min-height:44px;font-family:var(--sans);font-size:1rem;font-weight:600}
+.xref-acc .acc-hd,.strat-phase-acc .acc-hd{min-height:44px;font-size:.95rem}
+.chbtn{min-height:56px;border-radius:var(--r)}
+.scl-circle{width:24px;height:24px}.cl input[type=checkbox]{width:24px;height:24px}
+.overlay-close,.guided-exit,.pj-step-btn{min-height:44px}
+.ref-search{font-size:1rem;min-height:44px;border-radius:12px;padding-left:34px}
+.ref-tab{min-height:44px}.w-qs-tog{min-height:44px}
+.tog{width:51px;height:31px}.tog-sl{border-radius:31px}.tog-sl::before{width:25px;height:25px;left:2px;top:2px}.tog input:checked+.tog-sl::before{transform:translateX(20px)}
+.seg{display:flex;background:var(--bg2);border-radius:9px;padding:2px}
+.seg-btn{flex:1;min-height:36px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:600 .9rem var(--sans)}
+.seg-btn.active{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.overlay-sheet,.guided-sheet{border-radius:20px 20px 0 0;border-top-width:0;max-height:85vh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.overlay-sheet::before,.guided-sheet::before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:var(--border);margin:-6px auto 12px}
+.cm-sheet{border-radius:14px;border-width:0}
+#W{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 24px);padding-bottom:calc(env(safe-area-inset-bottom) + 32px)}
+#W::before,#W::after{content:'';flex:1 0 0}
+.w-seal{display:block;width:132px;height:132px;border-radius:22%;background:none;box-shadow:0 6px 24px rgba(0,0,0,.28);margin:0 auto 18px}
+.w-title{letter-spacing:.5px}
+.swipe-hint{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="apple-touch-startup-image" href="splash/1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 </head>
 <body>
 
 <!-- ════════════════════════ WELCOME SCREEN ════════════════════════ -->
 <div id="W">
-  <button class="dm-btn w-dm" id="dm-btn-welcome" onclick="toggleDarkMode()" title="Hell/Dunkel">🌙</button>
-  <div class="w-seal">⚓</div>
+  
+  <img class="w-seal" src="icon.png" alt="John Company – Second Edition" width="132" height="132">
   <h1 class="w-title f-cin">John Company</h1>
   <div class="w-sub">Zweite Auflage · Spielführer</div>
   <div class="w-line"><span style="color:var(--gold)">✦</span></div>
@@ -950,7 +1034,7 @@ body.dark .w-qs-tog{background:var(--surface)}
     </div>
   </div>
 
-  <button class="w-start-btn f-cin" onclick="startMode('full')">📜 Spielführer starten</button>
+  <button class="w-start-btn f-cin" onclick="startMode('full')">Spielführer starten</button>
   <div class="w-secondary">
     <button class="w-sec-btn" onclick="startMode('setup')">
       <span class="w-sec-ic">🎲</span>
@@ -974,14 +1058,14 @@ body.dark .w-qs-tog{background:var(--surface)}
   <!-- HEADER -->
   <header>
     <div class="h-row1">
-      <button class="h-logo" onclick="confirmBackToMenu()" title="Zurück zum Startmenü" aria-label="Menü">⚓</button>
+      <button class="h-logo" onclick="confirmBackToMenu()" aria-label="Zum Startmenü"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="h-text">
         <div class="h-title">John Company 2E</div>
         <div class="h-phase" id="H-ph">Spielführer</div>
       </div>
-      <button class="h-mode" id="kompakt-toggle-btn" onclick="toggleKompaktMode()" title="Anzeigemodus umschalten" aria-label="Anzeigemodus">📖</button>
-      <button class="h-dm hidden" id="pj-header-btn" onclick="openPJ()" title="Zu Phase springen" aria-label="Zu Phase springen">☰</button>
-      <button class="h-dm" id="dm-btn" onclick="toggleDarkMode()" title="Hell/Dunkel">🌙</button>
+      <button class="h-mode" id="kompakt-toggle-btn" onclick="toggleKompaktMode()" aria-label="Kompaktansicht umschalten"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg></button>
+      <button class="h-dm hidden" id="pj-header-btn" onclick="openPJ()" aria-label="Zu Phase springen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>
+      
     </div>
     <!-- A1: Header-Chips-Row -->
     <div id="header-chips-row"></div>
@@ -1025,7 +1109,7 @@ body.dark .w-qs-tog{background:var(--surface)}
             <div class="dt-row dr-fail"><div class="dt-k">3–4</div><div class="dt-v"><strong>Misserfolg:</strong> Kein Effekt – erneut Würfel kaufen möglich (alle bisherigen verloren).</div></div>
             <div class="dt-row dr-crit"><div class="dt-k">5–6</div><div class="dt-v"><strong>Katastrophal:</strong> Amtsinhaber sofort entlassen → Familienvorrat. Amt kann keine weiteren Aktionen ausführen.</div></div>
           </div>
-          <p class="smtxt">Ermattungs-Marker: Jeder zählt beim Wurf als +1 auf das Ergebnis.</p>
+          <p class="smtxt">Erfolgschance nach Würfelzahl: 1W 33 % · 2W 56 % · 3W 70 % · 4W 80 % · 5W 87 % · 6W 91 % · 7W 94 %. Abzüge entfernen vor dem Wurf Würfel. Ermattung wirkt nur beim Personalabbau.</p>
         </div>
         <div class="ref-item">
           <h3>Personalabbau (Phase I) – einfacher W6</h3>
@@ -1048,7 +1132,7 @@ body.dark .w-qs-tog{background:var(--surface)}
         <div class="ref-item">
           <h3>Wer ernennt wen?</h3>
           <ul>
-            <li><strong>Vorsitz:</strong> Kollegium wählt (Mehrheit). Kein Konsens → ehemaliger Vorsitzender wählt selbst.</li>
+            <li><strong>Vorsitz:</strong> Kollegium wählt (Mehrheit). Gewählt ist, wer selbst Anteilsinhaber ist und mind. 3 von 5 Anteilen hinter sich hat. Sonst bestimmt der ehemalige Vorsitzende eine beliebige Person im Kollegium.</li>
             <li><strong>Direktor/GG:</strong> Vorsitzender → aus allen besetzten Ämtern außer Vorsitz, Gouverneure, Kommandanten.</li>
             <li><strong>Flottenverwalter:</strong> Vorsitzender → aus Schreibern aller Präsidentschaften.</li>
             <li><strong>Militärische Belange:</strong> Vorsitzender → bevorzugt Kommandant → Offizier → Offiziersanwärter.</li>
@@ -1472,11 +1556,7 @@ body.dark .w-qs-tog{background:var(--surface)}
       </div>
 
       <div class="settings-group">
-        <div class="settings-group-lbl">Darstellung</div>
-        <label class="tog-row">
-          <div class="tog"><input type="checkbox" id="dm-toggle" onchange="toggleDarkMode()"><div class="tog-sl"></div></div>
-          <span class="tog-lbl">Dunkles Design</span>
-        </label>
+        <div class="settings-group-lbl">Erscheinungsbild</div><div class="seg" role="radiogroup" aria-label="Erscheinungsbild"><button class="seg-btn" data-theme="auto" role="radio" onclick="setTheme('auto')">Automatisch</button><button class="seg-btn" data-theme="light" role="radio" onclick="setTheme('light')">Hell</button><button class="seg-btn" data-theme="dark" role="radio" onclick="setTheme('dark')">Dunkel</button></div><p class="settings-hint">„Automatisch“ folgt der iPhone-Einstellung.</p>
       </div>
 
       <div class="settings-group">
@@ -1506,22 +1586,22 @@ body.dark .w-qs-tog{background:var(--surface)}
   <!-- TAB BAR -->
   <div class="tab-bar">
     <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">
-      <span class="t-ic">📜</span>
+      <span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13"/></svg></span>
       <span class="t-lbl">Spielführer</span>
       <span class="t-dot"></span>
     </button>
     <button class="tab-btn" id="tab-ref" onclick="switchTab('ref')">
-      <span class="t-ic">📖</span>
+      <span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
       <span class="t-lbl">Referenz</span>
       <span class="t-dot"></span>
     </button>
     <button class="tab-btn" id="tab-strategy" onclick="switchTab('strategy')">
-      <span class="t-ic">📊</span>
+      <span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>
       <span class="t-lbl">Strategie</span>
       <span class="t-dot"></span>
     </button>
     <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')">
-      <span class="t-ic">⚙</span>
+      <span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
       <span class="t-lbl">Einstellungen</span>
       <span class="t-dot"></span>
     </button>
@@ -1680,7 +1760,7 @@ function setMode(mode){
   $('mode-btn-voll')?.classList.toggle('active',!k);
   $('mode-btn-komp')?.classList.toggle('active',k);
   const badge=$('kompakt-toggle-btn');
-  if(badge)badge.textContent=k?'⚡':'📖';
+  void 0;
   try{localStorage.setItem('jc2e_mode',mode);}catch(e){}
 }
 (function initMode(){
@@ -1692,7 +1772,7 @@ function setMode(mode){
         $('mode-btn-voll')?.classList.remove('active');
         $('mode-btn-komp')?.classList.add('active');
         const badge=$('kompakt-toggle-btn');
-        if(badge)badge.textContent='⚡';
+        void 0;
       });
     }
   }catch(e){}
@@ -1827,9 +1907,9 @@ function s_ph1_retire(){return `
 ${bRule('<strong>Wichtig:</strong> Das bezahlte Ruhestandsgeld <em>noch nicht</em> in die Bank – wird für Prestige-Kartenreihenfolge benötigt!')}
 <h3>Ablauf</h3>
 <ol><li>Belohnung aus dem Angebot wählen.</li><li>Kosten zahlen → Familienmitglied auf die Belohnung.</li><li>Siegpunkte sofort eintragen.</li></ol>
-${bRule('<strong>Ehegatten-Rabatte:</strong> Nur 1× pro Londoner Season nutzbar.')}
+${bRule('<strong>Ehegatten-Rabatte:</strong> Nur für dich selbst, addierbar; jeder Rabatt 1× pro Londoner Season und 1× in der Schlusswertung. Er senkt auch die Ausgaben, die für die Prestige-Reihenfolge zählen.')}
 ${bExcept('<strong>Beachten:</strong> Belohnungen verursachen Unterhalt (Phase IX) und ggfs. Fenstersteuer!')}
-<p>Nicht verwendete Ruheständler-Marker → zurück in den Familienvorrat.</p>
+<p>Die Ruheständler-Figuren bleiben bis nach den Prestige-Karten auf dem Ruheständler-Feld.</p>
 </div>`;}
 
 function s_ph1_prestige(){return `
@@ -1837,9 +1917,9 @@ function s_ph1_prestige(){return `
 <div class="step-title">Prestige-Karten</div>
 <div class="card">
 <h3>Wer darf wählen?</h3>
-<p>Nur Familien mit mind. 1 Ruheständler dieser Phase.</p>
+<p>Jede Familie mit mind. 1 Ruheständler dieser Phase muss eine Karte aus der Auslage nehmen oder abwerfen. Danach: Ruheständler-Figuren zurück in den Familienvorrat.</p>
 <h3>Zugreihenfolge</h3>
-<ol><li><strong>Meiste Kosten</strong> für Ruhestand ausgegeben.</li><li>Gleichstand: Meiste <strong>Fenster-Symbole</strong>.</li><li>Noch Gleichstand: Vom PM im Uhrzeigersinn.</li></ol>
+<ol><li><strong>Meiste Kosten</strong> für Ruhestand ausgegeben.</li><li>Gleichstand: Meiste <strong>Fenster-Symbole</strong>.</li><li>Noch Gleichstand: Vom PM im Uhrzeigersinn. Fenster-Symbole aus dieser Ruhestand-Phase zählen mit.</li></ol>
 ${acc('pr-types','Ehegatten, Unternehmen, Erpressungskarten',`<ul><li><strong>Ehegatten:</strong> SP + dauerhafte Einschränkung. Rabatt nur 1×/Season. Nicht tauschbar.</li><li><strong>Unternehmen:</strong> Fähigkeiten + Stimmen + Macht. Tauschbar.</li><li><strong>Erpressungskarten:</strong> Einmalige Sondereffekte. Verdeckt – darf vor Tausch angesehen werden. Nach Nutzung: offen im Spielbereich ablegen, <strong>nicht mehr tauschbar</strong>. Zählt am Ende als Machtwert (offen oder verdeckt).</li></ul>`)}
 <h3>Auslage auffrischen</h3>
 <p>Immer auf <strong>3 Karten</strong> auffüllen – auch wenn keine genommen wurde!</p>
@@ -1850,15 +1930,15 @@ function s_ph2_family(){return `
 <div class="step-badge"><span class="step-num">Phase II</span><span class="step-phase">Familie</span></div>
 <div class="step-title">Familienaktionen</div>
 <div class="card">
-${bRule('<strong>Chancen-Marker:</strong> Liegt er auf der gewählten Aktion (gleiche wie letzte Runde) → <strong>2× ausführen</strong>. Kosten für beide Ausführungen. Erst ab Runde 2.')}
+${bRule('<strong>Chancen-Marker:</strong> Liegt er auf der gewählten Aktion (gleiche wie letzte Runde) → <strong>2× ausführen</strong>. Kosten für beide Ausführungen. Erst ab Runde 2. Zusatz-Aktion durch Gesetz: nur die zuletzt beschlossene, ohne Chancen-Marker.')}
 <p>Vorsitzender zuerst, im Uhrzeigersinn: <strong>1 Familienaktion</strong> (bei doppeltem Marker: 2×).</p>
 <h3>Die 6 Aktionen</h3>
 ${acc('fam-w','Schreiber anheuern',`<p>1 Familienmitglied auf Schreiberposten. ${bi('Bei 4+ freien Ämtern: kostenlos 1 weiterer Schreiber (max. 3/Zug).')}</p>`)}
 ${acc('fam-o','Offizier rekrutieren',`<p>1 Familienmitglied in Offiziersanwärter-Feld → wird in Phase IV.4 zugewiesen.</p>`)}
 ${acc('fam-y','Werft kaufen',`<ul><li><strong>£2</strong> → Werftkarte</li><li>£1/Runde wenn ausgerüstet</li><li>1 Parlamentsstimme</li></ul>`)}
 ${acc('fam-l','Luxusgut kaufen',`<p><strong>£4</strong> → sofort <strong>+2 SP</strong>. ${bw('Fenstersteuer beachten!')}</p>`)}
-${acc('fam-ws','Betrieb kaufen',`<ul><li><strong>£5</strong> → <strong>2 Parlamentsstimmen</strong></li><li>Bei Scheitern der Kompanie: +1 SP</li><li>DEREG: als investierter Betrieb umwandelbar</li></ul>`)}
-${acc('fam-sh','Anteile erlangen',`<p>Familienmitglied auf freies Feld der <strong>Börsenleiste oberhalb des Kollegiums</strong>. Preis zahlen: laut aufgedrucktem Betrag auf dem Feld (steigt von links £1 bis rechts £6). ${bw('Kompanie scheitert → –1 SP/Anteil!')}</p>`)}
+${acc('fam-ws','Betrieb kaufen',`<ul><li><strong>£5</strong> → <strong>2 Parlamentsstimmen</strong></li><li>+£1 Bonus pro Runde · Bei Scheitern der Kompanie: +1 SP</li><li>DEREG: als investierter Betrieb umwandelbar</li></ul>`)}
+${acc('fam-sh','Anteile erlangen',`<p>Familienmitglied auf freies Feld der <strong>Börsenleiste oberhalb des Kollegiums</strong>. Preis zahlen: laut aufgedrucktem Betrag auf dem Feld. ${bw('Kompanie scheitert → Anteile zählen negativ!')}</p>`)}
 ${bExcept('<strong>Keine Familienmitglieder mehr?</strong> Eines von Belohnung entfernen – SP gehen sofort verloren.')}
 </div>`;}
 
@@ -1884,14 +1964,14 @@ ${bw('<strong>Unreife Anteile:</strong> In dieser Runde neu entstandene Anteile 
 ${bRule('<strong>London-Schatulle:</strong> Für Ausgaben und neue Schiffe. Hier landet das Geld aus Investitionen. <em>Kein Transfer zwischen Familienvermögen und Firmenschatullen!</em>')}
 ${bRule('<strong>Indien-Schatulle:</strong> Hier landen Handelseinnahmen. Aus ihr werden Dividenden gezahlt. Rest → London-Schatulle am Ende der Phase VI.')}
 <h3>1. Investitionen</h3>
-${acc('fi-found','Firma gründen',`<ol><li>1 Anteil zurückgeben <em>oder</em> 1 Betrieb auf investierte Seite.</li><li>Familientableau umdrehen.</li><li>1 Familienmitglied als Firmen-Anteil.</li><li>Würfel auf Firmenwert-Leiste links.</li><li><strong>£5</strong> aus Bank → London-Schatulle.</li></ol>${bi('Investierte Betriebe generieren keinen Bonus mehr und zählen nicht bei Kompanie-Scheitern.')}`)}
+${acc('fi-found','Firma gründen',`<ol><li>Nur wer noch keine Firma verwaltet: 1 Anteil zurückgeben <em>oder</em> 1 Betrieb auf investierte Seite.</li><li>Familientableau umdrehen.</li><li>1 Familienmitglied als Firmen-Anteil.</li><li>Würfel auf Firmenwert-Leiste links.</li><li><strong>£5</strong> aus Bank → London-Schatulle.</li></ol>${bi('Investierte Betriebe generieren keinen Bonus mehr und zählen nicht bei Kompanie-Scheitern.')}`)}
 ${acc('fi-inv','Investieren (mit Zustimmung)',`<ol><li>1 Anteil oder Betrieb abgeben.</li><li>1 Familienmitglied als Anteil.</li><li>£5 → London-Schatulle.</li></ol>${bi('Max. 10 Anteile. Weitere Investitionen möglich, aber ohne neue Anteile.')}`)}
 ${acc('fi-ships','Schiffe ausrüsten / Rückkauf',`<p>£3 aus London-Schatulle. <strong>Zustimmung des Werftbesitzers erforderlich!</strong></p>${bi('<strong>Rückkauf von Kompanie-Schiffen:</strong> Unbeschädigt £3, beschädigt £2. Geld → Flottenverwalter-Schatulle. Keine Kompanie- oder Charterschiffe.')}`)}
-${acc('fi-takeover','Feindliche Übernahme',`<p>Zustimmung der <strong>Mehrheit</strong> der Anteilsinhaber. Nur möglich für Nicht-Verwalter.</p>`)}
-${acc('fi-merger','Fusion',`<p><strong>Alle</strong> Anteilsinhaber müssen zustimmen. Höchster Firmenwert = Primärfirma. Max. 10 Anteile.</p>`)}
+${acc('fi-takeover','Feindliche Übernahme',`<p>Zustimmung der <strong>Mehrheit</strong> der Anteilsinhaber. Nur für Familien ohne Firmen-Anteile.</p>`)}
+${acc('fi-merger','Fusion',`<p><strong>Alle</strong> Anteilsinhaber müssen zustimmen. Höchster Firmenwert = Primärfirma. Max. 10 Anteile. Freiwillige Auflösung einer Firma: alle Anteilsinhaber stimmen zu.</p>`)}
 <h3>2. Strategie</h3>
 <p>Alle gleichzeitig & geheim: <strong>Seeregion + Heimathafen + Einsatzbetrag</strong>.</p>
-${bi('<strong>Hobnob-Strategie:</strong> Nicht handeln, kein Geld, Dividenden-Marker bleibt. Schiffe sicher vor Stürmen.')}
+${bi('<strong>Bankett-Strategie:</strong> Nicht handeln, kein Geld, Dividenden-Marker bleibt. Schiffe sicher vor Stürmen.')}
 <h3>Aufträge erfüllen (zu Beginn der Präsidentschafts-Operationen)</h3>
 <p>Erfolgstest mit Würfeln = Geld der Strategie. <strong>Initiativwert</strong> = Schiffe minus Anzahl Erfolge (1er/2er). Niedriger Wert = früher dran. Firmen füllen <strong>Schiffe + 1</strong> Aufträge, Heimathafen zuerst.</p>
 ${bRule('<strong>Bereits erfüllte Aufträge:</strong> Nur halber Wert (abrunden). Firmenwert +1 pro £6 in Indien-Schatulle.')}
@@ -1903,9 +1983,9 @@ ${acc('fi-emergency','Notinvestition & Notfusion',`<p><strong>Notinvestition:</s
 ${bg('<strong>Optional.</strong> £1/Anteil für Inhaber + <strong>£1 extra für Verwalter</strong> (als hätte er einen Extra-Anteil). Nur aus Indien-Schatulle. Anteilsinhaber dürfen mit Zustimmung des Verwalters auf Auszahlung verzichten.')}
 ${bRule('<strong>Dividenden-Marker</strong> auf Kompanie-Vermögen-Leiste setzen. Bestimmt die max. Höhe des speziellen Ruhestands!')}
 <h3>Spezieller Ruhestand (Londoner Season)</h3>
-<p>1 zusätzliches Familienmitglied aus Vorrat in Rente. Ausgaben ≤ höchste ausgezahlte Dividende einer Firma, an der man Anteile hält. Nur 1× pro Familie, auch bei mehreren Firmen.</p>
+<p>1 zusätzliches Familienmitglied aus Vorrat in Rente. Ausgaben ≤ höchste ausgezahlte Dividende einer Firma, an der man Anteile hält. Nur 1× pro Familie, auch bei mehreren Firmen. Anrüchige Firmen (kein Dividenden-Marker oder Marker auf „0“) zählen nicht. Ehegatten-Rabatte erlaubt.</p>
 <h3>Firmen in der Schlusswertung</h3>
-${bAction('<strong>Zuerst:</strong> SP pro Anteil laut Firmenwert. Anteile im Schuldner-Turm → –SP statt +SP. Dann spezieller Ruhestand ohne Prestige-Karten.')}
+${bAction('<strong>Zuerst:</strong> SP pro Anteil laut Firmenwert. Anteile im Schuldner-Turm → –SP statt +SP. Brüche abrunden. Dann spezieller Ruhestand ohne Prestige-Karten.')}
 </div>`;}
 
 /* ══════════════════════ PHASE III ══════════════════════ */
@@ -1913,7 +1993,7 @@ function s_ph3_hiring(){return `
 <div class="step-badge"><span class="step-num">Phase III</span><span class="step-phase">Ämter besetzen</span></div>
 <div class="step-title">Ämter besetzen</div>
 <div class="card">
-${bExcept('<strong>Erste Runde:</strong> Diese Phase wird übersprungen!')}
+${bExcept('<strong>Erste Runde:</strong> Laut Regelheft entfällt nur Phase I. Noch freie Ämter werden hier regulär besetzt (sind alle besetzt, geschieht nichts).')}
 <p>Ämterkarten in <strong>aufsteigender Nummerfolge</strong>.</p>
 ${bRule('<strong>Nepotismus:</strong> Eigenes Mitglied ernennen? Zustimmung aller anderen im Pool. Gilt nicht beim Vorsitz.')}
 ${bExcept('<strong>Nur 1 Kandidat im Pool?</strong> Gibt es nur einen einzigen Kandidaten im Pool, entfällt die Nepotismus-Regel vollständig – Ernennung ohne Zustimmung der anderen möglich.')}
@@ -1921,12 +2001,12 @@ ${bRule('<strong>Beförderungen:</strong> Alte Ämterkarte sofort (in Nummernrei
 ${bExcept('<strong>Kommandanten können nicht Gouverneur werden!</strong> Sie sind von der Gouverneurs-Ernennung ausgeschlossen.')}
 <h3>Wer ernennt wen?</h3>
 ${acc('hr-chair','Vorsitz',`<p>Kollegium wählt (Mehrheit). ${bw('Kein Konsens → ehemaliger Vorsitzender wählt selbst.')}</p>`)}
-${acc('hr-dir','Direktor/GG',`<p>Vorsitzender → aus besetzten Ämtern außer Vorsitz, Gouverneure, Kommandanten.</p>`)}
+${acc('hr-dir','Direktor/GG',`<p>Vorsitzender → aus besetzten Ämtern außer Vorsitz, Gouverneure, Kommandanten (Kommandanten sind keine Amtsinhaber). Sind alle Ämter leer: beliebiger Schreiber.</p>`)}
 ${acc('hr-ship','Flottenverwalter',`<p>Vorsitzender → aus Schreibern aller Präsidentschaften.</p>`)}
 ${acc('hr-mil','Militärische Belange',`<p>Vorsitzender → Kommandant → Offizier → Offiziersanwärter.</p>`)}
 ${acc('hr-pres','Präsidenten',`<p>Direktor/GG → aus Schreibern oder Gouverneuren der Präsidentschaft.</p>`)}
 ${acc('hr-gov','Gouverneure',`<p>Präsident → Schreiber oder Offiziere der Region. <strong>Kommandanten kommen nicht in Frage!</strong></p>`)}
-${bExcept('<strong>Pflicht:</strong> Alle Ämter müssen besetzt werden, wenn Kandidaten vorhanden.')}
+${bExcept('<strong>Pflicht:</strong> Alle Ämter müssen besetzt werden, wenn Kandidaten vorhanden. Kein Anwärter oder einstellendes Amt leer? Das Amt wird übersprungen, bleibt die Runde leer, agiert nicht und beruft niemanden.')}
 </div>`;}
 
 /* ══════════════════════ PHASE IV ══════════════════════ */
@@ -1938,7 +2018,7 @@ ${bRule('<strong>⚠ Keine toten Aktionen:</strong> Eine Aktion darf nur durchge
 ${bRule('Ämter von <strong>links nach rechts</strong>. Privates Geld darf nicht für Amtszwecke verwendet werden.')}
 <h3>Schritt 1: Schulden erhöhen (optional)</h3>
 <p>Bis zu <strong>3× ohne Abstimmung</strong>. Jeder Schritt: Schuldenmarker +1 → Kompanie-Vermögen +<strong>£5</strong>.</p>
-${bRule('<strong>Mehr als 3×?</strong> Zustimmung der Mehrheit aller Kollegiums-Mitglieder nötig. <strong>Schuldenmarker darf nie über das Ende der Leiste hinaus!</strong> Hinweis: Schulden können auch während der Budgetverteilung noch aufgenommen werden.')}
+${bRule('<strong>Mehr als 3×?</strong> Für jeden weiteren Schritt: Einwilligung der Mehrheit der Personen mit Kompanie-Anteilen (der Vorsitzende zählt als Anteil). <strong>Schuldenmarker darf nie über das Ende der Leiste hinaus!</strong> Hinweis: Schulden können auch während der Budgetverteilung noch aufgenommen werden.')}
 <h3>Schritt 2: Vermögen verteilen (Pflicht)</h3>
 <p>Das <strong>gesamte</strong> Kompanie-Vermögen vollständig auf Amtsschatullen verteilen. Nichts bleibt auf der Leiste.</p>
 ${bExcept('<strong>Kein Bestechungsgeld:</strong> Amtsvermögen und Familienvermögen immer strikt getrennt.')}
@@ -1960,14 +2040,14 @@ return `
 <div class="step-badge"><span class="step-num">Phase IV · 2</span><span class="step-phase">Kompanie agiert</span></div>
 <div class="step-title">General-Gouverneur <span class="badge bg2">GG</span></div>
 <div class="card">
-${bg('<strong>Soforteffekt bei GG-Einführung:</strong> Alle Gouverneure → Ruheständler-Feld. Gouverneurs-Plättchen entfernen. Halbfertige Schiffe entfernen. Direktor-Karte → GG-Karte.')}
+${bg('<strong>Soforteffekt bei GG-Einführung:</strong> Alle Gouverneure → Ruheständler-Feld. Gouverneurs-Plättchen entfernen. Halbfertige Schiffe entfernen. Direktor-Karte → GG-Karte (Ermattung wandert mit).')}
 <h3>Automatischer Einnahmenbonus (immer)</h3>
 ${bg('<strong>+£3 ins Kompanie-Vermögen</strong> für jede kontrollierte Region.')}
 <h3>Aktion: Regieren (1× erfolgreich/Runde)</h3>
 <p>Erfolgstest: £1 = 1 Würfel.</p>
 ${bw('Für jede gewürfelte 6 (auch bei Erfolg!): 1 Unruhe in <em>jeder</em> kontrollierten Region!')}
 <p><strong>Bei Erfolg:</strong> £1 pro kontrollierter Region. Dann pro Region:</p>
-${bg('<ul><li><strong>Steuern:</strong> +£2 → Kompanie oder Schatulle. Dann 1 Unruhe. Jede weitere in anderer Region!</li><li><strong>Regiment ausheben:</strong> 1 Regiment in beliebige Armee.</li><li><strong>Schiff bauen:</strong> 1 Kompanie-Schiff in beliebiger Seeregion.</li></ul>')}
+${bg('<ul><li><strong>Steuern:</strong> +£2 → Kompanie oder Schatulle eines beliebigen Amts (außer GG). Dann 1 Unruhe in eine kontrollierte Region; jede weitere in eine andere Region.</li><li><strong>Regiment ausheben:</strong> 1 Regiment in beliebige Armee.</li><li><strong>Schiff bauen:</strong> 1 Kompanie-Schiff in beliebige Seeregion (auch China, wenn offen).</li></ul>')}
 ${bw('<strong>Bei Misserfolg:</strong> 1 Unruhe in <em>jeder</em> kontrollierten Region!')}
 </div>`;}
 
@@ -1993,7 +2073,7 @@ function s_ph4_mil(){return `
 <h3>Schritt 2: Offiziersanwärter zuweisen (Pflicht)</h3>
 <p>Alle Figuren im Anwärter-Feld <strong>müssen</strong> einer der 3 Armeen zugewiesen werden → werden Offiziere.</p>
 <h3>Schritt 3: Kommandanten ernennen</h3>
-<p>Familie mit den <strong>meisten Figuren</strong> in der Armee stellt den Kommandanten. Gleichstand: Amt für Militärische Belange entscheidet.</p>
+<p>Familie mit den <strong>meisten Figuren</strong> in der Armee (mehr als der aktuelle Kommandant, oder es gibt keinen) stellt einen Offizier als neuen Kommandanten; der bisherige wird wieder Offizier. Pro Armee prüfen. Gleichstand: Amt für Militärische Belange entscheidet.</p>
 ${bRule('Kommandanten sind keine Ämter – Nepotismus-Regel gilt hier nicht.')}
 </div>`;}
 
@@ -2017,7 +2097,7 @@ ${bExcept('Kein Präsident? Vorsitzender legt Reihenfolge fest, kann aber selbst
       <h4>Aktion: Handel treiben</h4>
       <p>Nur <strong>1× pro Runde erfolgreich</strong>. Mehrere Versuche erlaubt.</p>
       <ul><li>Pflicht: Eigene <strong>Heimatregion</strong>.</li><li>Optional: weitere Regionen der Präsidentschaft und angrenzende.</li><li>Nie Heimatregion einer anderen Präsidentschaft!</li></ul>
-      <p><strong>Test:</strong> £1 = 1 Würfel. –1W pro Fremd-Region.</p>
+      <p><strong>Test:</strong> £1 = 1 Würfel. –1W pro Fremd-Region. So viele Schreiber wie möglich platzieren; sind keine mehr da, „Erfüllt“-Marker. Heimatregion einer anderen Präsidentschaft nie – auch nicht bei vakanter.</p>
       ${bg('<strong>Bei Erfolg:</strong><ul><li>Pro Schiff in Seeregion: 1 offenen Auftrag belegen. <strong>1. Schreiber auf Heimathafen. Weitere nur angrenzend an bereits belegte Aufträge!</strong> <em>Heimatregionen anderer Präsidentschaften sind tabu!</em></li><li>Kompanie: +£ laut Auftragswert.</li><li>Präsident: +£1/Auftrag.</li><li>Familie: +£1/eigenem Schreiber auf erfülltem Auftrag.</li></ul>')}
     </div>
   </div>
@@ -2030,12 +2110,12 @@ ${bExcept('Kein Präsident? Vorsitzender legt Reihenfolge fest, kann aber selbst
     </div>
     <div class="pres-cb-body" id="pbbody-commander" style="display:none">
       <h4>Lokale Allianzen (optional)</h4>
-      <p>Kommandant fordert Geld aus Schatulle (Zustimmung des Präsidenten). Für Einsatz <em>oder</em> Verteidigung.</p>
+      <p>Kommandant fordert Geld aus Schatulle (Zustimmung des Präsidenten). Für Einsatz <em>oder</em> Verteidigung. Jedes Plättchen nur in der Runde des Kaufs nutzbar, Stärke nicht teilbar.</p>
       <h4>Aktion: Einsatz</h4>
-      <p><strong>Test:</strong> 1W/erschöpftem Offizier/Regiment + Allianzen. –1W/Turmstufe der Zielregion.</p>
-      ${bg('<strong>Bei Erfolg (5 Schritte):</strong><ol><li>Beute: +£4/Turmstufe + Modifikator. Minimum: Offiziere +1.</li><li>Beute verteilen (Kommandant, Offiziere, Regimenter).</li><li>Trophäen: 1/Turmstufe. Turm + Kuppel entfernen.</li><li>Ordnung: Aufträge öffnen. Unruhe entfernen.</li><li>Gouverneurschaft einrichten (neue Region).</li></ol>')}
+      <p><strong>Test:</strong> 1W/erschöpftem Offizier/Regiment + Allianzen. –1W pro Stärke der Zielregion (Reich: Stärke aller Regionen des Reichs; Kompanie-Regionen: 0). Ziel: Heimatregion, Region deiner Präsidentschaft oder angrenzende – nie Heimat-/Kompanie-Region einer anderen Präsidentschaft. Kompanie-Region nur mit geschlossenem Auftrag oder Unruhe.</p>
+      ${bg('<strong>Bei Erfolg (5 Schritte):</strong><ol><li>Beute: £4 pro Turmstufe + Beute-Marker (falls aufgedeckt, £4–£9). Mindestbeute: Offiziere + 1 (Differenz aus der Bank).</li><li>Beute verteilen: Kommandant £1, dann £1 je Offizier seiner Familie, dann nächste Familie im Uhrzeigersinn. Je Regiment/Allianz £1 zurück an die Bank. Bleibt Beute übrig: ganzen Vorgang wiederholen.</li><li>Trophäen: 1 pro Turmstufe. Turm + Kuppel entfernen (Hauptregion: auch Flaggen).</li><li>Ordnung: Aufträge öffnen. Unruhe entfernen.</li><li>Gouverneurschaft einrichten (neue Region). Stand der Elefant dort, mittig in die Region stellen.</li></ol>')}
       ${bw('<strong>Offizier-Verluste:</strong> 1W6 pro erschöpftem Offizier – bei 6: zurück.')}
-      ${bw('<strong>Katastrophaler Misserfolg (5–6):</strong> Kommandant gibt Hälfte Trophäen ab.')}
+      ${bw('<strong>Katastrophaler Misserfolg (5–6):</strong> Hälfte der Trophäen (aufgerundet) abgeben, Kommandant zurück in den Familienvorrat.')}
     </div>
   </div>
   <div class="pres-cb" id="pcb-governor">
@@ -2047,8 +2127,8 @@ ${bExcept('Kein Präsident? Vorsitzender legt Reihenfolge fest, kann aber selbst
     </div>
     <div class="pres-cb-body" id="pbbody-governor" style="display:none">
       <h4>Aktion: Verwalten (wiederholbar)</h4>
-      <p>Ausgangswürfel laut Ämterkarte. Nach jeder Runde –1 Würfel.</p>
-      ${bg('<strong>Bei Erfolg:</strong> £1 (+ £1 extra nach Misserfolg). Dann wählen:<ul><li><strong>Steuern:</strong> +£2 → Kompanie oder Schatulle. Ab 2. Steuer/Region/Runde: +1 Unruhe!</li><li><strong>Regiment:</strong> 1 Regiment in assoziierte Armee.</li><li><strong>Schiff bauen</strong> (2 Schritte).</li></ul>')}
+      <p>Ausgangswürfel laut Ämterkarte. Nach jedem Test –1 Würfel (unabhängig vom Ergebnis). Aufhören jederzeit; Ende bei katastrophalem Misserfolg oder 0 Würfeln.</p>
+      ${bg('<strong>Bei Erfolg:</strong> £1 (+ £1 extra nach Misserfolg). Dann wählen:<ul><li><strong>Steuern:</strong> +£2 → Kompanie oder Schatulle. Ab der 2. Steuer in einer Runde: +1 Unruhe in die Region!</li><li><strong>Regiment:</strong> 1 Regiment in assoziierte Armee.</li><li><strong>Schiff bauen</strong> (2 Schritte).</li></ul>')}
       ${bw('<strong>Misserfolg:</strong> 1 Unruhe. –1 Würfel.')}
       ${bw('<strong>Katastrophaler Misserfolg (5–6):</strong> Gouverneur sofort entlassen!')}
     </div>
@@ -2104,7 +2184,7 @@ function s_ph6_dividends(){return `
 <p>Vermögen <strong>unter Erwartungswert</strong>? → <strong>Ansehen –1</strong>.</p>
 ${bExcept('Ansehen ganz links = Kompanie gescheitert!')}
 <h3>Schritt 4: Dividenden zahlen (optional)</h3>
-<p>Einziger Weg, Ansehen zu erhöhen! Pro Ausschüttung: <strong>£1/Anteil</strong> (inkl. Vorsitzender).</p>
+<p>Einziger Weg, Ansehen zu erhöhen! Pro Ausschüttung: <strong>£1/Anteil</strong> (inkl. Vorsitzender). Kosten = Anzahl ausgegebener Anteile, abgezogen vom Kompanie-Vermögen; mehrere Ausschüttungen möglich.</p>
 ${bExcept('Das Kompanievermögen wird nach Notkrediten auf <strong>0 gesetzt</strong> bevor Dividenden möglich sind – Dividenden können also nur gezahlt werden, wenn vorher noch Geld übrig ist!')}
 ${bAction('<strong>Öffentliche Euphorie:</strong> Dividende gesamt > Erwartungswert → <strong>Ansehen +1!</strong>')}
 <button class="btn btn-r mt" onclick="goToFinalScoring()">⚠ Kompanie gescheitert → Schlusswertung</button>
@@ -2126,14 +2206,14 @@ function s_ph8(){return `
 <p>PM zieht Karten (max. 3).</p>
 ${bExcept('<strong>Dilemma-Karte:</strong> Stoppt sofort – muss gewählt werden!')}
 <h3>2. Politik bestimmen</h3>
-<p>PM dreht PM-Scheiben-Zeiger auf das Feld laut Gesetz.</p>
+<p>PM dreht den Zeiger im oder gegen den Uhrzeigersinn auf das <strong>erste Feld</strong> mit dem Symbol der Gesetz-Karte (unten auf der Karte). Folge + Ziel gelten bei Beschluss.</p>
 <h3>3. Abstimmung</h3>
 <p>PM markiert <strong>anfängliche Unterstützung</strong>. Dann im Uhrzeigersinn:</p>
-<ul><li><strong>Dafür:</strong> £1 = 1 Stimme, oder Karten erschöpfen.</li><li><strong>Dagegen:</strong> Gleiche Ressourcen → Marker sinkt.</li><li><strong>PM darf für ‚Dafür'-Stimmen nicht seine eigenen Unternehmen nutzen</strong> – außer mit einer passenden Versprechen-Karte. Er darf auch <strong>nicht dagegen stimmen</strong>, außer bei der Deregulierung. <span class="badge bo">ERRATA</span></li></ul>
-${acc('ph8-opp','Opposition & Koalitionen',`<ul><li>Gegen = Opposition. Einmal dagegen, nicht mehr dafür.</li><li><strong>Oppositionsführer:</strong> Meiste Gegenstimmen.</li><li><strong>Koalition:</strong> Spieler können Stimmen im Namen eines anderen Spielers abgeben – dieser muss aber bereits gegen das Gesetz gestimmt haben oder dies commiten. Diese Stimmen zählen zu seinen Gegenstimmen (→ Oppositionsführer).</li></ul>`)}
+<ul><li><strong>Dafür:</strong> £1 = 1 Stimme, oder Karten erschöpfen.</li><li><strong>Dagegen:</strong> Gleiche Ressourcen → Marker sinkt. Nach einer Runde entscheidet der PM, ob eine zweite folgt (ohne abgegebene Stimmen: Auszählen). Wechsel von „dafür“ zu „dagegen“ ist erlaubt, umgekehrt nicht.</li><li><strong>PM darf für ‚Dafür'-Stimmen nicht seine eigenen Unternehmen nutzen</strong> – außer mit einer passenden Versprechen-Karte. Er darf auch <strong>nicht dagegen stimmen</strong>, außer bei der Deregulierung. <span class="badge bo">ERRATA</span></li></ul>
+${acc('ph8-opp','Opposition & Koalitionen',`<ul><li>Gegen = Opposition. Einmal dagegen, nicht mehr dafür.</li><li><strong>Oppositionsführer:</strong> Meiste Gegenstimmen; bei Gleichstand behält der bisherige den Marker.</li><li><strong>Koalition:</strong> Spieler können Stimmen im Namen eines anderen Spielers abgeben – dieser muss aber bereits gegen das Gesetz gestimmt haben oder dies commiten. Diese Stimmen zählen zu seinen Gegenstimmen (→ Oppositionsführer).</li></ul>`)}
 <h3>4. Ergebnis</h3>
-<ul><li><strong>Beschlossen (≥ 0):</strong> PM erhält 1 Gesetz-Marker (+1 Macht). Soforteffekte ausführen.</li><li><strong>Abgelehnt (< 0):</strong> Oppositionsführer → neuer PM. Dreht Zeiger 1 Position.</li></ul>
-${acc('ph8-pol','Folgen der Politik',`${dt([['STEUER','£1/Zielobjekt. Nicht zahlen → zurück.'],['BONUS','£1/Zielobjekt aus Bank.'],['MACHT','Macht-Marker mit nächsthöherem tauschen.']])}`)}
+<ul><li><strong>Beschlossen (≥ 0):</strong> Gesetz neben den Spielplan. PM erhält 1 Gesetz-Marker (+1 Macht). Erst Politik-Folgen, dann Karteneffekte. Führt es zum Scheitern der Kompanie: Auszählung beenden, dann Schlusswertung.</li><li><strong>Abgelehnt (−1 oder weniger):</strong> Gesetz ablegen, „Abgelehnt“-Effekte eines Dilemmas ausführen. Der Oppositionsführer gibt seinen Marker zurück, wird neuer PM, dreht den Zeiger einen Schritt von der Politik weg und führt die neue aus.</li></ul>
+${acc('ph8-pol','Folgen der Politik',`${dt([['STEUER','£1/Zielobjekt. Nicht zahlbar → zurück in den Vorrat. Fenster-Steuer: £1 pro Fenster-Symbol, sonst Figur/Unternehmen zurück.'],['BONUS','£1/Zielobjekt aus Bank.'],['MACHT','Macht-Marker mit nächsthöherem tauschen. Liegt er schon ganz oben: zwei beliebige andere Marker tauschen.']])}`)}
 ${acc('ph8-dereg','Deregulierungs-Abstimmung <span class="badge bd">1758 · Lang-1710</span>',`
 <p><strong>Wann:</strong> Zu Beginn jeder Runde, <em>vor</em> Phase I, wenn Ansehen- oder Schuldenmarker auf einem gestrichelten Feld steht.</p>
 ${bw('<strong>Sternfeld:</strong> Wenn mind. ein Marker auf einem Sternfeld steht, <em>muss</em> der PM eine Deregulierungs-Sitzung einberufen!')}
@@ -2150,7 +2230,7 @@ function s_ph9(){return `
 <div class="step-badge"><span class="step-num">Phase IX</span><span class="step-phase">Auffrischung</span></div>
 <div class="step-title">Unterhalt & Auffrischung</div>
 <div class="card">
-${cl(['<strong>Unterhalt zahlen:</strong> Weiße Zahl pro Belohnung. Nicht zahlen → Figur zurück + SP abziehen.','<strong>Letzte Runde?</strong> → Schlusswertung (Phase X).','<strong>Schreiber-Marker</strong> → zurück in Vorrat.','<strong>Erfüllt-Marker & Präsidentschafts-Teiler</strong> → zurück.','<strong>Charterschiffe</strong> (schwarz) → zurück auf Schachtel.','Erschöpfte <strong>Offiziere & Regimenter</strong> wieder aktivieren.','Aktivierte lokale <strong>Allianzen</strong> → erschöpfen.','<strong>Rundenmarker</strong> vorrücken.'])}
+${cl(['<strong>Unterhalt zahlen:</strong> Betrag rechts neben den Kosten, pro Belohnung. Nicht zahlbar → Figur zurück, Punkte der Belohnung abziehen (Geld leihen unter Familien erlaubt).','<strong>Letzte Runde?</strong> → Schlusswertung (Phase X).','<strong>Schreiber</strong> → zurück in ihre Präsidentschaft.','<strong>Erfüllt-Marker & Präsidentschafts-Teiler</strong> → zurück.','<strong>Charterschiffe</strong> (schwarz) → zurück auf Schachtel.','Erschöpfte <strong>Offiziere & Regimenter</strong> wieder aktivieren.','Aktivierte lokale <strong>Allianzen</strong> → erschöpfen.','<strong>Rundenmarker</strong> vorrücken.'])}
 </div>`;}
 
 function s_ph10(){return `
@@ -2162,11 +2242,11 @@ ${$('tog-dr').checked ? bAction('<strong>DEREG – Schlusswertung Zusatz (ZUERST
 <h3>Schlusswertung – Reihenfolge</h3>
 <ol>
   ${$('tog-dr').checked ? '<li><em>(Schritt 0: Firmen-Wertung + spezieller Ruhestand – siehe oben)</em></li>' : ''}
-  <li><strong>SP auf der Punkte-Leiste</strong> zählen.</li>
-  <li><strong>Anteile/Betriebe:</strong> Überlebt → Kollegium-Tabelle. Scheitert → –1 SP/Anteil; +1 SP/Betrieb.</li>
-  <li><strong>Macht:</strong> Trophäen (+1), PM (+2), Gesetze (+1), Karten laut Aufdruck.</li>
-  <li><strong>Macht-Prämie:</strong> Top-2 Familien → SP laut Tabelle oben links am Spielplan.</li>
+  <li><strong>Macht-Belohnung:</strong> Machtleiste (jedes Unternehmen und jeder Kompanie-Anteil; die unteren 2 Felder = 0), +1 je Gesetz-Marker, PM +2, Karten (Erpressungen offen oder verdeckt, 1 Ehegatte), Trophäen +1. Die Plätze 1 und 2 erhalten SP laut Tabelle auf dem Spielplan (je Endrunde). Gleichstand um Platz 1: niedrigerer Wert für alle Beteiligten. Gleichstand um Platz 2: keine Punkte.</li>
+  <li><strong>Kollegium &amp; Betriebe:</strong> Überlebt → jeder Anteil bringt SP laut Kollegium. Scheitert → Anteile zählen negativ (Wert laut Kollegium); dafür +1 SP je Betrieb. Der Endstand kann negativ sein.</li>
+  <li><strong>Finale Ruhestände / Scheitern:</strong> siehe unten.</li>
 </ol>
+${bRule('<strong>Nach Spielende:</strong> Keine Verhandlungen, Versprechen-Karten oder Erpressungen mehr (außer der Kartentext erlaubt es).')}
 ${bRule('<strong>Gleichstand Gesamt:</strong> Fenster-Symbole → PM-Reihenfolge.')}
 <div class="btn-row mt">
   <button class="btn btn-g" onclick="showEndResult(true)">✓ Kompanie überlebt</button>
@@ -2178,7 +2258,7 @@ ${bRule('<strong>Gleichstand Gesamt:</strong> Fenster-Symbole → PM-Reihenfolge
 function showEndResult(ok){
   $('end-result').innerHTML=ok
     ?`<div class="card" style="border-top-color:#2e5a1a;margin-top:8px">${bg('<h4 style="margin-top:0;color:#1e3a12">✓ Kompanie hat überlebt!</h4><ol><li>Personalabbau: W6 für alle Amtsinhaber.</li><li>Letzter Ruhestand (keine Prestige-Karten).</li><li>SP auszählen. Meiste SP gewinnt!</li></ol>')}</div>`
-    :`<div class="card" style="margin-top:8px">${bw('<h4 style="margin-top:0;color:#5a0808">✗ Kompanie ist gescheitert!</h4><ol><li>Kompanie-scheitert-Karte ziehen.</li><li>–1 SP/Anteil.</li><li>+1 SP/Betrieb (nicht-investiert).</li><li>SP auszählen.</li></ol>')}`;
+    :`<div class="card" style="margin-top:8px">${bw('<h4 style="margin-top:0;color:#5a0808">✗ Kompanie ist gescheitert!</h4><ol><li>Kompanie-scheitert-Karte ziehen.</li><li>Anteile zählen negativ (Wert laut Kollegium).</li><li>+1 SP/Betrieb (nicht-investiert).</li><li>SP auszählen.</li></ol>')}`;
   $('end-result').scrollIntoView({behavior:'smooth'});
 }
 
@@ -2207,8 +2287,8 @@ ${cl(['Tableaus aufbauen.','Schreiber · Offiziere · Regimenter · Amtskarten l
 <h3>Schritt 3: Indien</h3>
 ${cl(['Türme · Kuppeln · Flaggen laut Szenario.','Elefant auf Startregion · Ereignisstapel mischen.','<strong>Beute-Token:</strong> Jeden Beute-Token in die entsprechende Region legen – <strong>£-Seite nach oben!</strong> <span class="badge bo">ERRATA</span>'])}
 <h3>Schritt 4: Familien</h3>
-${cl(['Setup-Karten gleichzeitig abhandeln.','Familienmitglieder in Ämter · Versprechen-Karten (5 Stück) · Startgeld.'])}
-${bw('<strong>Erste Runde:</strong> Phase I und III komplett überspringen! → Erste Runde Toggle aktivieren.')}
+${cl(['Familien-Aufbaukarten des Szenario-Jahres mischen (5 Spieler: +3 zufällige „Extra“-Karten, 6 Spieler: alle 6); gleichzeitig abhandeln.','Familienmitglieder in Ämter · Versprechen-Karten (5 Stück) · Startgeld.'])}
+${bw('<strong>Erste Runde:</strong> Phase I (London Season) komplett überspringen! → Erste Runde Toggle aktivieren.')}
 <button class="btn btn-p mt" onclick="startMode('full')">📜 Zum Spielführer →</button>
 </div>`;
   $('guide-nav').classList.add('hidden');
@@ -2255,7 +2335,7 @@ function endIndiaPhase(){$('guide-nav').classList.remove('hidden');if(indiaStand
 function goToFinalScoring(){if(!steps||steps.length===0)buildSteps();const n=steps.findIndex(s=>s.id==='ph10-scoring');if(n>=0){IS={};indiaStandalone=false;currentAppMode='full';$('W').style.display='none';const app=$('A');app.style.display='flex';app.style.flexDirection='column';buildSteps();cur=n;render();updateActiveChips();}}
 function evOverview(){return `<div class="ev-grid"><div class="ev-tile" onclick="iGo('ev_tumulte')"><div class="ev-tile-ic">🌪</div><div class="ev-tile-n">Tumulte</div><div class="ev-tile-d">Aufträge schließen</div></div><div class="ev-tile" onclick="iGo('ev_geldregen')"><div class="ev-tile-ic">💰</div><div class="ev-tile-n">Geldregen</div><div class="ev-tile-d">£1/Schreiber</div></div><div class="ev-tile" onclick="iGo('ev_anfuehrer')"><div class="ev-tile-ic">👑</div><div class="ev-tile-n">Anführer</div><div class="ev-tile-d">Turm +1 oder Rebellion</div></div><div class="ev-tile" onclick="iGo('ev_frieden')"><div class="ev-tile-ic">🕊</div><div class="ev-tile-n">Frieden</div><div class="ev-tile-d">Aufträge öffnen</div></div><div class="ev-tile" onclick="IS.invSuccess=false;IS.crType='';iGo('ev_krise')"><div class="ev-tile-ic">⚔</div><div class="ev-tile-n">Krise</div><div class="ev-tile-d">Kampf laut Elefant</div></div><div class="ev-tile" onclick="IS.fromStorm=false;iGo('ev_ausland')"><div class="ev-tile-ic">🛡</div><div class="ev-tile-n">Ausländ. Invasion</div><div class="ev-tile-d">Angriff von außen</div></div><div class="ev-tile" onclick="iGo('ev_mischen')"><div class="ev-tile-ic">♻</div><div class="ev-tile-n">Neu Mischen</div><div class="ev-tile-d">Stapel mischen</div></div></div>`;}
 function kssText(){return bi('Kein Kommandant besetzt? → Militärische Belange übernimmt. Kein MA? → Vorsitzender.');}
-function cascadeBox(suf){const body=`<p>Eine <strong>Kettenreaktion</strong> tritt auf, wenn alle Aufträge einer Region geschlossen sind und noch einer geschlossen werden müsste.</p><ol><li>Nachbar-Aufträge schließen, die verbunden sind. Schreiber → Familienvorrat.</li><li>Verbundener Auftrag bereits geschlossen? → Nördlichsten offenen Auftrag der Nachbarregion schließen.</li><li>Alle Nachbar-Aufträge geschlossen? → Diese löst ihrerseits Kettenreaktion aus.</li></ol>${bw('Jede Region kann pro Ereignis nur 1× eine Kettenreaktion <em>auslösen</em>.')}`;return `<div class="xref-acc">${acc('casc-'+suf,'🔗 Kettenreaktion – Regeldetails',body)}</div>`;}
+function cascadeBox(suf){const body=`<p>Eine <strong>Kettenreaktion</strong> tritt auf, wenn alle Aufträge einer Region geschlossen sind und noch einer geschlossen werden müsste.</p><ol><li>Nachbar-Aufträge schließen, die verbunden sind. Schreiber → Familienvorrat (Erfüllt-Marker → auf „geschlossen“ drehen).</li><li>Verbundener Auftrag bereits geschlossen? → Nördlichsten offenen Auftrag der Nachbarregion schließen.</li><li>Alle Nachbar-Aufträge geschlossen? → Diese löst ihrerseits Kettenreaktion aus.</li></ol>${bw('Jede Region kann pro Ereignis nur 1× eine Kettenreaktion <em>auslösen</em>.')}`;return `<div class="xref-acc">${acc('casc-'+suf,'🔗 Kettenreaktion – Regeldetails',body)}</div>`;}
 
 /* ── C2: branchBox ──
    Zeigt eine Ja/Nein-Entscheidung mit zusätzlichem "Einfach Weiter"-Pfad.
@@ -2280,6 +2360,7 @@ const IV={
 storm:{title:'Sturmwürfel & Stürme',label:'Schritt 1',render:()=>`
 ${evOverview()}
 <h3>Sturmwürfel werfen</h3>
+${bi('Drei Stürme: in <strong>allen</strong> Seeregionen würfeln. Die Zahl auf dem Würfel = Anzahl der Ereignisse.')}
 ${bw('Nur <strong>blaue Spieler-Schiffe</strong>! Charter und Kompanie-Schiffe nicht betroffen.')}
 ${dt([['1–2','Nichts.'],['3–4','Schiff auf Schaden-Seite drehen. Bereits beschädigt → zurück auf Werft (<strong>reparierte Seite</strong>).'],['5–6','Sofort zurück auf Werft – <strong>reparierte (nicht-erschöpfte) Seite!</strong>']])}
 <h3>Wie viele Ereigniskarten?</h3>
@@ -2310,7 +2391,7 @@ ${chbtn('♻','Neu Mischen','Stapel mischen','iGo(\'ev_mischen\')')}
 `},
 ev_tumulte:{title:'Tumulte',label:'Ereignis',render:()=>`
 ${trail('Ereigniskarte','Tumulte')}
-<p><strong>Nördlichsten offenen Auftrag</strong> der Region schließen. Schreiber zurück. Kettenreaktion prüfen.</p>
+<p><strong>Nördlichsten offenen Auftrag</strong> der Region schließen. Schreiber → Familienvorrat; liegt dort ein „Erfüllt“-Marker, wird er stattdessen auf „geschlossen“ gedreht. Alle Aufträge schon zu: Kettenreaktion.</p>
 ${cascadeBox('tumulte')}
 <button class="btn btn-d mt" onclick="iGo('el_march')">→ Marsch des Elefanten</button>`},
 ev_geldregen:{title:'Geldregen',label:'Ereignis',render:()=>`
@@ -2404,32 +2485,41 @@ ${bg('<ul><li>Alle Unruhe-Marker entfernen.</li><li>Kommandant: <strong>1 Troph�
 k_nat_q:{title:'Einheimische Krise',label:'Krise · Einheimisch',render:()=>`
 ${trail('Krise','Keine Kompanie-Region')}
 <div class="crisis-badge cr-nat">🟡 EINHEIMISCHE KRISE</div>
-${chbtn('⚔','Angreifer dominiert Verteidiger','Kleine Flagge vorhanden','iGo(\'k_nat_dom\')')}
-${chbtn('🏛','Souverän greift Souverän an','Beide haben keine oder eigene Flagge','iGo(\'k_nat_sov\')')}
+${chbtn('⚔','Rebellion','Angreifer ist dominiert – Gegner ist sein Souverän','iGo(\'k_nat_dom\')')}
+${chbtn('🏛','Invasion','Angreifer ist souverän','iGo(\'k_nat_sov\')')}
 `},
-k_nat_dom:{title:'Einheimisch – Unterwerfung',label:'Krise',render:()=>`
-${trail('Einheimische Krise','Dominierung')}
-${cb('Turmstufen des <strong>Angreifers</strong> + Modifikator.','Turmstufen des <strong>Verteidigers</strong>.','Verteidiger gewinnt.')}
+k_nat_dom:{title:'Einheimisch – Rebellion',label:'Krise',render:()=>`
+${trail('Einheimische Krise','Rebellion')}
+${bi('Es zählen nur die dominierte Region und ihr Souverän – andere Regionen des Reichs haben keinen Einfluss.')}
+${cb('Turmstufen der <strong>angreifenden Region</strong> + Modifikator.','Turmstufen der <strong>dominierenden Hauptregion</strong>.','Verteidiger gewinnt.')}
 <div class="btn-row mt">
   <button class="btn btn-r" style="flex:1" onclick="iGo('k_nat_dom_win')">Angreifer siegt</button>
-  <button class="btn btn-d" style="flex:1" onclick="iGo('el_march')">Verteidiger siegt → Marsch</button>
+  <button class="btn btn-d" style="flex:1" onclick="iGo('k_nat_dom_lose')">Verteidiger siegt</button>
 </div>`},
-k_nat_dom_win:{title:'Einheimisch – Angreifer siegt',label:'Ergebnis',render:()=>`
-${trail('Einheimische Krise','Angreifer siegt')}
-${bg('<ul><li>Verteidiger verliert 1 Turmstufe. Alle Aufträge schließen. Kettenreaktion prüfen.</li><li>Souveräne Region → kleine Flagge des Angreifers setzen.</li></ul>')}
+k_nat_dom_win:{title:'Rebellion erfolgreich',label:'Ergebnis',render:()=>`
+${trail('Einheimische Krise','Rebellion','Angreifer siegt')}
+${bg('<ul><li>Angreifer wird souverän: kleine Flagge zurück in den Vorrat.</li><li>Alle offenen Aufträge der angreifenden Region schließen. Kettenreaktion prüfen.</li></ul>')}
 ${cascadeBox('nat-dom-win')}
 <button class="btn btn-d mt" onclick="iGo('el_march')">→ Marsch des Elefanten</button>`},
-k_nat_sov:{title:'Einheimisch – Souverän vs Souverän',label:'Krise',render:()=>`
-${trail('Einheimische Krise','Souverän vs. Souverän')}
-${cb('Turmstufen des <strong>Angreifers</strong> + Modifikator.','Turmstufen des <strong>Verteidigers</strong> (Hauptstadt).','Verteidiger gewinnt.')}
+k_nat_dom_lose:{title:'Rebellion fehlgeschlagen',label:'Ergebnis',render:()=>`
+${trail('Einheimische Krise','Rebellion','Verteidiger siegt')}
+${bw('<strong>Die Hauptregion verliert 1 Turmstufe.</strong>')}
+<button class="btn btn-d mt" onclick="iGo('el_march')">→ Marsch des Elefanten</button>`},
+k_nat_sov:{title:'Einheimisch – Invasion',label:'Krise',render:()=>`
+${trail('Einheimische Krise','Invasion')}
+${cb('Turmstufen <strong>aller Regionen des Angreifer-Reichs</strong> + Modifikator.','Turmstufen <strong>aller Regionen des Verteidiger-Reichs</strong>.','Verteidiger gewinnt.')}
 <div class="btn-row mt">
   <button class="btn btn-r" style="flex:1" onclick="iGo('k_nat_sov_win')">Angreifer siegt</button>
-  <button class="btn btn-d" style="flex:1" onclick="iGo('el_march')">Verteidiger siegt → Marsch</button>
+  <button class="btn btn-d" style="flex:1" onclick="iGo('k_nat_sov_lose')">Verteidiger siegt</button>
 </div>`},
-k_nat_sov_win:{title:'Einheimisch – Souverän besiegt',label:'Ergebnis',render:()=>`
-${trail('Einheimische Krise','Souverän siegt')}
-${bg('<ul><li>Verteidiger –1 Turmstufe. Aufträge schließen → Kettenreaktion.</li><li>Angreifer dominiert: kleine Flagge setzen.</li></ul>')}
-${cascadeBox('nat-sov-win')}
+k_nat_sov_win:{title:'Invasion erfolgreich',label:'Ergebnis',render:()=>`
+${trail('Einheimische Krise','Invasion','Angreifer siegt')}
+${bg('<ul><li>Flagge der angegriffenen Region durch die Flagge des Angreifers ersetzen.</li><li><strong>Zerschlagenes Reich:</strong> War es die Hauptregion, alle Flaggen dieses Reichs zurück in den Vorrat.</li><li><strong>Neues Reich:</strong> Hat der Angreifer noch keine Flagge, Stern-Flagge auf seine Kuppel (keine mehr im Vorrat: kein neues Reich).</li></ul>')}
+${bi('<strong>Imperiale Ambition:</strong> Der Elefant kommt in die Hauptregion des erfolgreichen Reichs.')}
+<button class="btn btn-d mt" onclick="iGo('el_march')">→ Marsch des Elefanten</button>`},
+k_nat_sov_lose:{title:'Invasion fehlgeschlagen',label:'Ergebnis',render:()=>`
+${trail('Einheimische Krise','Invasion','Verteidiger siegt')}
+${bw('<strong>Der Angreifer verliert 1 Turmstufe.</strong>')}
 <button class="btn btn-d mt" onclick="iGo('el_march')">→ Marsch des Elefanten</button>`},
 k_follow:{title:'Folge-Rebellionen',label:'Krise · Folge',render:()=>`
 ${trail('Krise','Primärkampf','Folge-Rebellionen')}
@@ -2468,7 +2558,7 @@ ${trail('Ereigniskarte','Ausländ. Invasion')}
 <label style="display:flex;gap:10px;align-items:center;cursor:pointer;padding:4px 0"><input type="checkbox" id="ause" style="width:18px;height:18px;accent-color:var(--red);flex-shrink:0" onchange="auslandUpdate()"><span>Ostindischer Ozean → <strong>Bengalen</strong></span></label>
 </div>
 <div id="ausland-no-storm" style="display:none;margin:8px 0">
-${bw('<strong>⚠ Kein Sturmsymbol:</strong> Invasion in der Region der obersten Ereigniskarte.')}
+${bw('<strong>⚠ Kein Sturmsymbol:</strong> Invasion in der Region der obersten Ereigniskarte. Drei Stürme: in allen drei Regionen. Pro Invasion 1W6 = Stärke. Stand der Elefant komplett in der angegriffenen Kompanie-Region: danach Marsch mit Form-Symbol „Kreis“.')}
 <label style="display:block;font-size:.85rem;color:var(--ink2);margin:6px 0 4px">Region der Ereignisscheibe wählen:</label>
 <select id="aus-region-sel" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:var(--r-s);background:var(--surface);color:var(--ink);font-size:.9rem;cursor:pointer">
 <option value="">– Region auswählen –</option>
@@ -2536,6 +2626,7 @@ ${isForeignInv ? bw('<strong>⚠ Ausländ. Invasion – Regionsstärke:</strong>
 el_march:{title:'Marsch des Elefanten',label:'Schritt 3',render:()=>`
 ${trail('Ereignis abgeschlossen','Marsch des Elefanten')}
 <p>Elefant in die Region der <strong>Oberseite des Nachziehstapels</strong>.</p>
+${bi('<strong>Imperiale Ambition:</strong> Nach einer erfolgreichen Invasion kommt der Elefant stattdessen in die Hauptregion des erfolgreichen Reichs.')}
 ${bg('<ul><li><strong>Dominierte Region:</strong> Grenze, Kopf zur Hauptstadt des Souveräns.</li><li><strong>Kompanie-Region:</strong> Mitten in die Region. Fertig.</li><li><strong>Souveräne Region:</strong> Grenze mit Symbol, Kopf in dahinterliegende Region.<ul><li><span class="badge bo">ERRATA</span> Zeigt auf bereits dominierte Region → erste im Uhrzeigersinn.</li><li><span class="badge bo">ERRATA</span> <strong>Vollreich:</strong> Alle Nachbarn dominiert → Kopf nach innen zur Hauptstadt.</li></ul></li></ul>')}
 <button class="btn btn-p mt" onclick="finishEvent()">Ereignis abschließen ✓</button>`},
 summary:{title:'Indien-Phase abgeschlossen',label:'Fertig',render:()=>`
@@ -2562,7 +2653,7 @@ function auslandStart(){
   if($('ause')?.checked)r.push('Bengalen');
   if(r.length){startStormInv(r);return;}
   const sel=$('aus-region-sel'),chosen=sel?sel.value:'';
-  if(!chosen){alert('Bitte eine Region auswählen!');return;}
+  if(!chosen){if(sel){sel.style.borderColor='var(--red-l)';sel.focus();}return;}
   startStormInv([chosen]);
 }
 
@@ -2578,7 +2669,7 @@ function buildSteps(){
     {id:'ph2-family',   phase:'Phase II', title:'Familienaktionen',         skip:false,render:()=>s_ph2_family()},
     {id:'ph2-shares',   phase:'Phase II', title:'Neue Anteile',             skip:false,render:()=>s_ph2_shares()},
     {id:'firms',        phase:'Firmen',   title:'Firmen-Phase',             skip:!dr, render:()=>s_firms()},
-    {id:'ph3-hiring',   phase:'Phase III',title:'Ämter besetzen',           skip:r1, render:()=>s_ph3_hiring()},
+    {id:'ph3-hiring',   phase:'Phase III',title:'Ämter besetzen',           skip:false, render:()=>s_ph3_hiring()},
     {id:'ph4-chairman', phase:'Phase IV', title:'Vorsitz',                  skip:false,render:()=>s_ph4_chairman()},
     {id:'ph4-director', phase:'Phase IV', title:gg?'General-Gouverneur':'Direktor des Handels', skip:false,render:()=>s_ph4_director(gg)},
     {id:'ph4-shipping', phase:'Phase IV', title:'Flottenverwalter',         skip:false,render:()=>s_ph4_shipping()},
@@ -2647,7 +2738,7 @@ function render(){
         <span class="eoc-lbl-main">${eocLabel.main}</span>
         ${eocLabel.sub?`<span class="eoc-lbl-sub">${eocLabel.sub}</span>`:''}
       </span>`;
-    container.appendChild(btn);
+    const row=document.createElement('div');row.className='eoc-row';row.innerHTML=`<button class="eoc-prev-btn" aria-label="Zurück" ${cur===0?'disabled':''} onclick="nav(-1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;row.appendChild(btn);container.appendChild(row);
   })();
 
   const tc=$('tab-content');if(tc)tc.scrollTop=0;
@@ -2747,23 +2838,25 @@ function toggleKompaktMode(){
   $('mode-btn-voll')?.classList.toggle('active',!isKompakt);
   $('mode-btn-komp')?.classList.toggle('active',isKompakt);
   const badge=$('kompakt-toggle-btn');
-  if(badge)badge.textContent=isKompakt?'⚡':'📖';
+  void 0;
   try{localStorage.setItem('jc2e_mode',currentDisplayMode);}catch(e){}
 }
 
 /* ══════════════════════ DARK MODE ══════════════════════ */
-function toggleDarkMode(){
-  const isDark=document.body.classList.toggle('dark');
-  const icon=isDark?'☀️':'🌙';
-  [$('dm-btn'),$('dm-btn-welcome')].forEach(b=>{if(b)b.textContent=icon;});
-  const dmt=$('dm-toggle');if(dmt)dmt.checked=isDark;
-  try{localStorage.setItem('jc2e_darkmode',isDark?'1':'0');}catch(e){}
-}
-(function initDarkMode(){
-  try{if(localStorage.getItem('jc2e_darkmode')==='1'){document.body.classList.add('dark');window.addEventListener('load',()=>{[$('dm-btn'),$('dm-btn-welcome')].forEach(b=>{if(b)b.textContent='☀️';});const dmt=$('dm-toggle');if(dmt)dmt.checked=true;});}}catch(e){}
-})();
-
-/* ══════════════════════ GEFÜHRTER MODUS ══════════════════════ */
+let themePref='auto';const mq=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){const d=themePref==='dark'||(themePref==='auto'&&mq.matches);document.body.classList.toggle('dark',d);
+ document.querySelectorAll('.seg-btn').forEach(b=>{const on=b.dataset.theme===themePref;b.classList.toggle('active',on);b.setAttribute('aria-checked',on);});}
+function setTheme(t){themePref=t;try{localStorage.setItem('jc2e_theme',t);}catch(e){}applyTheme();}
+function toggleDarkMode(){setTheme(document.body.classList.contains('dark')?'light':'dark');}
+try{const t=localStorage.getItem('jc2e_theme');if(t)themePref=t;else if(localStorage.getItem('jc2e_darkmode')==='1')themePref='dark';}catch(e){}
+mq.addEventListener&&mq.addEventListener('change',applyTheme);applyTheme();
+(function(){document.querySelector('.tab-bar').setAttribute('role','tablist');
+document.querySelectorAll('.tab-btn').forEach(b=>b.setAttribute('role','tab'));
+const sw=switchTab;switchTab=function(t){sw(t);document.querySelectorAll('.tab-btn').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t));};
+tAcc=function(id){const e=$(id);if(!e)return;e.classList.toggle('open');e.querySelector('.acc-hd')?.setAttribute('aria-expanded',e.classList.contains('open'));};
+new MutationObserver(()=>document.querySelectorAll('.acc-hd:not([role])').forEach(h=>{h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded',h.parentElement.classList.contains('open'));h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click();}};})).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('.overlay-sheet,.guided-sheet').forEach(sh=>{let y0=0;sh.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;},{passive:true});
+sh.addEventListener('touchend',e=>{if(sh.scrollTop<=0&&e.changedTouches[0].clientY-y0>90){closePJ();guidedExit();}},{passive:true});});})();
 let guidedStepId=null,guidedIdx=0;
 function startGuidedMode(stepId){const items=CHECKLISTS[stepId];if(!items||!items.length)return;guidedStepId=stepId;guidedIdx=0;guidedRender();$('guided-overlay').classList.add('open');}
 function guidedRender(){
@@ -2791,7 +2884,7 @@ function guidedExit(){$('guided-overlay').classList.remove('open');guidedStepId=
     if($('guided-overlay')?.classList.contains('open'))return;
     if(currentTab!=='guide'||currentAppMode!=='full')return;
     const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY,dt=Date.now()-startT;
-    if(dt>600||Math.abs(dy)>Math.abs(dx)*.7||Math.abs(dx)<50)return;
+    if(startX<24||startX>innerWidth-24||dt>600||Math.abs(dy)>Math.abs(dx)*.7||Math.abs(dx)<50)return;
     if(indiaStandalone||(IS&&IS.step&&IS.step!==''))return;
     if(dx<0){nav(1);showHint();}else{nav(-1);showHint();}
   },{passive:true});
@@ -2802,7 +2895,7 @@ window.addEventListener('load',()=>{
   if(loadState()){
     $('W').style.display='none';
     const app=$('A');app.style.display='flex';app.style.flexDirection='column';
-    const showBanner=()=>{const b=document.createElement('div');b.style.cssText='position:fixed;top:60px;left:0;right:0;z-index:500;background:#b8842a;color:#fff;text-align:center;padding:8px 14px;font-size:.8rem;cursor:pointer;';b.innerHTML='⚡ Sitzung wiederhergestellt – tippe zum Schließen';b.onclick=()=>b.remove();document.body.appendChild(b);setTimeout(()=>b.remove(),4000);};
+    const showBanner=()=>{const b=document.createElement('div');b.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 52px);left:0;right:0;z-index:500;background:#b8842a;color:#fff;text-align:center;padding:8px 14px;font-size:.8rem;cursor:pointer;';b.innerHTML='⚡ Sitzung wiederhergestellt – tippe zum Schließen';b.onclick=()=>b.remove();document.body.appendChild(b);setTimeout(()=>b.remove(),4000);};
     const savedMode=JSON.parse(localStorage.getItem(LS_KEY)||'{}').mode||'full';
     if(Object.keys(IS).length&&IS.step){currentAppMode='india';renderIndia();}
     else if(savedMode==='setup'){currentAppMode='setup';renderSetup();}
