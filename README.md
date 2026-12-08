@@ -100,3 +100,7 @@ Diese App ist ein inoffizieller Regelbegleiter für den privaten Gebrauch.
 
 ### Version 3.2 – Abgleich mit Regelheft und Errata (21.08.2023)
 Korrigiert bzw. ergänzt: Ehegatten-Rabatte, Prestige-Karten (nehmen oder abwerfen), Vorsitzwahl (3 von 5 Anteilen), Schuldenaufnahme, Kommandanten-Ernennung, Handel treiben, Einsatz (Stärke der Region, Zielwahl, Beuteverteilung), Gouverneur/General-Gouverneur, Parlament (Abstimmungsablauf, Politikwahl, Ablehnung), Schlusswertung (Macht-Belohnung inkl. Machtleiste und Gleichstandsregeln), Firmen (Bankett-Strategie, Übernahme, Anrüchige Firmen), Einheimische Krisen (Rebellion/Invasion, Reiche, Imperiale Ambition), Kettenreaktion/Schreiberverlust, Phase III in Runde 1.
+
+### Version 3.3
+- Sturmwürfel: bis zu **4 Ereignisse** wählbar (Zahl auf dem Würfel 1–4)
+- **📜 Historischer Hintergrund** bei jedem Spielführer-Schritt und jedem Ereignis in Indien (ausklappbar); in den Einstellungen unter „Anzeige“ ein-/ausschaltbar

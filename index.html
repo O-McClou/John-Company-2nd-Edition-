@@ -861,7 +861,7 @@ body.dark .w-qs-tog{background:var(--surface)}
   margin:8px 0 2px;line-height:1.5;letter-spacing:.1px;text-align:center}
 
 /* ══ F3: Indien Sturm-Ereignisanzahl-Grid ══ */
-.storm-cnt-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.storm-cnt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .storm-cnt-btn{background:linear-gradient(160deg,#1a0e08,#2c1808);
   border:1.5px solid rgba(184,132,42,.38);border-radius:var(--r);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -987,6 +987,9 @@ body.dark .btn-p,body.dark .w-start-btn,body.dark .eoc-next-btn,body.dark .guide
 .swipe-hint{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body.no-hist .hist-acc{display:none}
+.hist-acc .hist{font-size:.95rem;line-height:1.55;font-style:italic}
+@media (max-width:360px){.storm-cnt-grid{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="apple-touch-startup-image" href="splash/1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -1556,6 +1559,15 @@ body.dark .btn-p,body.dark .w-start-btn,body.dark .eoc-next-btn,body.dark .guide
       </div>
 
       <div class="settings-group">
+        <div class="settings-group-lbl">Anzeige</div>
+        <label class="tog-row">
+          <div class="tog"><input type="checkbox" id="tog-hist" checked onchange="setHist()"><div class="tog-sl"></div></div>
+          <span class="tog-lbl">Historische Hintergründe anzeigen</span>
+        </label>
+        <p class="settings-hint">Zeigt bei jedem Schritt und jedem Ereignis in Indien einen ausklappbaren historischen Hintergrund.</p>
+      </div>
+
+      <div class="settings-group">
         <div class="settings-group-lbl">Erscheinungsbild</div><div class="seg" role="radiogroup" aria-label="Erscheinungsbild"><button class="seg-btn" data-theme="auto" role="radio" onclick="setTheme('auto')">Automatisch</button><button class="seg-btn" data-theme="light" role="radio" onclick="setTheme('light')">Hell</button><button class="seg-btn" data-theme="dark" role="radio" onclick="setTheme('dark')">Dunkel</button></div><p class="settings-hint">„Automatisch“ folgt der iPhone-Einstellung.</p>
       </div>
 
@@ -1701,6 +1713,11 @@ function stratBox(id, histOnly){
 }
 
 /* ═══════════════════════ TAB-NAVIGATION ═══════════════════════ */
+const HIST={"ph1-attrition":"Das tropische Klima war für Europäer lebensgefährlich: Malaria, Ruhr und Cholera rafften viele Angestellte der Kompanie schon in den ersten Jahren dahin. Wer die ersten Jahre überlebte, hatte reale Chancen auf Aufstieg und Vermögen.","ph1-retire":"Heimkehrende Kompanie-Angestellte mit Vermögen nannte man „Nabobs“ (von „Nawab“). Sie kauften Landgüter, Titel und Parlamentssitze und veränderten Gesellschaft und Politik Großbritanniens.","ph1-prestige":"Die Nabobs wurden in London bewundert und beargwöhnt zugleich: Reichtum aus Indien galt als anrüchig. Das Theaterstück „The Nabob“ von Samuel Foote (1772) verspottete sie auf der Bühne.","ph2-family":"Posten in der Kompanie wurden über Patronage vergeben: Wer einen Direktor oder Anteilseigner kannte, bekam eine Stelle. Das offizielle Gehalt war gering, doch Privathandel und Geschenke machten viele reich.","ph2-shares":"Die Anteilseigner bildeten den „Court of Proprietors“. Stimmrecht hatte, wer eine Mindestsumme an Kompanie-Anteilen hielt. Aus ihrem Kreis wurden die 24 Direktoren gewählt.","firms":"Neben der Kompanie gab es private „Agency Houses“ in Kalkutta und Bombay sowie den „Country Trade“: Händler mit Lizenz der Kompanie, die zwischen Indien, Südostasien und China Handel trieben.","ph3-hiring":"Der Einstiegsrang in der Zivilverwaltung hieß „Writer“ (Schreiber). Die Direktoren vergaben diese begehrten Stellen als Gefälligkeit. Ab 1806 bildete das East India College in Haileybury den Nachwuchs aus.","ph4-chairman":"Der Vorsitzende (Chairman) leitete den Court of Directors im East India House in der Leadenhall Street. Er war der einflussreichste Mann der Kompanie in London.","ph4-director":"Die Direktoren arbeiteten in Ausschüssen, zum Beispiel für Schiffe und für die Korrespondenz mit Indien. Briefe brauchten Monate, daher entschieden die Männer vor Ort oft eigenständig.","ph4-shipping":"Die großen Ostindienfahrer („East Indiamen“) gehörten meist privaten Schiffseignern und wurden langfristig an die Kompanie vermietet. Der „Ship’s Husband“ verwaltete Bau, Ausrüstung und Betrieb.","ph4-mil":"Jede Präsidentschaft hatte ihre eigene Armee, vor allem aus indischen Soldaten („Sepoys“) unter europäischen Offizieren. Die Kompanie wurde so zu einer der größten Streitkräfte Asiens.","ph4-bombay":"Bombay kam 1668 als Mitgift der Katharina von Braganza an die englische Krone und wurde noch im selben Jahr an die Kompanie verpachtet. Die Stadt wurde zum wichtigsten Handelshafen an der Westküste.","ph4-madras":"Madras entstand ab 1639/40 mit dem Fort St. George als erste größere Niederlassung der Kompanie an der Ostküste. 1746 eroberten die Franzosen die Stadt zeitweise.","ph4-bengal":"Bengalen war die reichste Provinz. Nach dem Sieg bei Plassey (1757) und der Übertragung der Steuerverwaltung (Diwani, 1765) stieg die Kompanie vom Händler zur Territorialmacht auf. Hauptsitz war Fort William in Kalkutta.","ph4-china":"Der Handel mit China lief seit dem 18. Jahrhundert über Kanton („Canton System“). Tee war der wichtigste Import in Großbritannien; bezahlt wurde zunehmend mit in Indien erzeugtem Opium.","ph5-bonus":"Die Kompanie lebte vom Handel: Textilien, Salpeter, Gewürze und später Opium und Tee. Aufträge in Indien (Handelsverträge und Einkäufe) bildeten das Rückgrat ihrer Einnahmen.","ph6-expenses":"Kriege, Armeen und Verwaltung verschlangen riesige Summen. 1772 stand die Kompanie nahezu zahlungsunfähig da und brauchte Hilfe von Bank und Staat. Das führte zum Regulating Act von 1773.","ph6-dividends":"Die Dividende war politisch brisant: Das Parlament griff mehrfach ein und begrenzte sie. Hohe Ausschüttungen stützten den Aktienkurs, belasteten aber die Kasse.","ph7-india":"Zwischen den Seereisen von vielen Monaten und der Auflösung der Mogul-Macht entstand ein Machtvakuum. Die Kompanie nutzte Rivalitäten zwischen Marathen, Mysore, Nawabs und Franzosen.","ph8-parli":"Das Parlament griff immer stärker ein: Regulating Act (1773), Pitt’s India Act (1784, Board of Control), Charter Act 1813 (Handelsmonopol in Indien fällt) und 1833 (auch das Chinamonopol endet).","ph9-upkeep":"Ein standesgemäßes Leben war teuer: Landhäuser, Parlamentssitze und Dienerschaft kosteten dauerhaft Geld. Viele Nabobs mussten ihr Vermögen mühsam erhalten.","ph10-scoring":"Nach dem Aufstand von 1857 wurde die Kompanie durch den Government of India Act 1858 aufgelöst. Die britische Krone übernahm die Herrschaft.","i_storm":"Die Fahrt um das Kap der Guten Hoffnung dauerte vier bis sechs Monate. Stürme, Riffe und Krankheit forderten viele Opfer; Schiffsverluste gehörten zum Geschäft.","i_ev_tumulte":"Hohe Steuern, Missernten und Plünderungen führten immer wieder zu Unruhen. Die große Hungersnot in Bengalen 1769 bis 1770 forderte Millionen Tote und prägte das Bild der Kompanie.","i_ev_geldregen":"Nach dem Sieg bei Plassey (1757) flossen riesige Summen in die Kassen der Kompanie und ihrer Beamten. Robert Clive erhielt persönlich enorme Beträge, was später zu Untersuchungen führte.","i_ev_anfuehrer":"Charismatische Herrscher wie Haider Ali und Tipu Sultan von Mysore oder die Marathen-Führer erhöhten die Macht ihrer Reiche. Anderswo kamen Aufstände gegen Fremdherrschaft.","i_ev_frieden":"Verträge brachten Atempausen und Einfluss: 1765 der Vertrag von Allahabad, später die „Subsidiary Alliance“ unter Wellesley, bei der Fürsten die Truppen der Kompanie bezahlten.","i_ev_krise":"Kriege gegen Mysore, die Marathen und später die Sikhs bestimmten das Geschehen. Siege machten die Kompanie zur Vormacht, Niederlagen konnten sie ruinieren.","i_ev_ausland":"Auch äußere Mächte griffen nach Indien: 1739 plünderte Nadir Schah Delhi, 1761 siegte Ahmad Schah Durrani bei Panipat, und die französische Compagnie rivalisierte mit den Briten.","i_ev_mischen":"Politische Lagen in Indien blieben unübersichtlich: Ereignisse wiederholten sich, aber nie unter denselben Bedingungen.","i_el_march":"Nach dem Tod Aurangzebs 1707 zerfiel das Mogulreich. Seine Nachfolgestaaten, Marathen und regionale Fürsten kämpften um die Vorherrschaft, die Machtlinien verschoben sich ständig.","i_region_loss":"Auch die Kompanie verlor Gebiete: 1756 nahm der Nawab von Bengalen Kalkutta ein („Black Hole“), und 1746 fiel Madras an die Franzosen. Solche Schläge erschütterten Ansehen und Aktienkurs."};
+function histKey(st){if(HIST['i_'+st])return 'i_'+st;if(/^k_/.test(st))return 'i_ev_krise';if(/^fi_/.test(st))return 'i_ev_ausland';if(/^ev_anf/.test(st))return 'i_ev_anfuehrer';if(/^ev_frie/.test(st))return 'i_ev_frieden';return null;}
+function histBox(key){const h=HIST[key];if(!h)return '';const uid='hist-'+key;return `<div class="acc hist-acc" id="${uid}"><div class="acc-hd" onclick="tAcc('${uid}')"><span>📜 Historischer Hintergrund</span><span class="ic">▼</span></div><div class="acc-bd"><div class="hist">${h}</div></div></div>`;}
+function setHist(){const on=$('tog-hist').checked;document.body.classList.toggle('no-hist',!on);try{localStorage.setItem('jc2e_hist',on?'1':'0');}catch(e){}}
+(function(){let on=true;try{on=localStorage.getItem('jc2e_hist')!=='0';}catch(e){}const t=$('tog-hist');if(t)t.checked=on;document.body.classList.toggle('no-hist',!on);})();
 let currentTab = 'guide';
 function switchTab(tab){
   currentTab = tab;
@@ -1857,7 +1874,7 @@ function wrapWithChecklist(step,content){
   const cl=`<div class="step-checklist-card" id="scl-${step.id}"><div class="scl-header"><span class="scl-phase">${step.phase}</span><span class="scl-dot">·</span><span class="scl-title-txt">${step.title}</span></div><div class="scl-divider"></div><div class="scl-label">✔ Checkliste – Was tue ich jetzt?</div><ul class="step-cl">${liHtml}</ul><em class="scl-hint">Optional: Punkte zur Übersicht antippen – Weiter jederzeit möglich</em><div style="display:flex;gap:7px;margin-top:4px"><button class="scl-mark-all" onclick="sclMarkAll('${step.id}')">☑ Alle markieren</button><button class="scl-reset" onclick="resetStepChecklist('${step.id}')">✕ Zurücksetzen</button></div></div>`;
   const tog=`<button class="details-toggle" id="dtbtn-${step.id}" onclick="toggleDetailsSection('${step.id}')"><span class="dt-txt">▼ Detailregeln anzeigen</span><span class="dt-ic">▼</span></button>`;
   const det=`<div class="details-section${detHidden?' hidden':''}" id="details-${step.id}">${content}</div>`;
-  return cl+guidedBtn+tog+det+stratBox(step.id);
+  return cl+guidedBtn+tog+det+stratBox(step.id)+histBox(step.id);
 }
 
 /* ══════════════════════ PRÄSIDENTEN-BLÖCKE ══════════════════════ */
@@ -2323,7 +2340,7 @@ function loadState(){
 function clearState(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
 
 function startIndia(){IS={step:'storm',evTotal:0,evDone:0,invSuccess:false,isInv:false,lostReg:0,fromStorm:false,_afterLoss:null,stormReg:[],stormIdx:0,curReg:'',crType:''};$('guide-nav').classList.add('hidden');saveState();renderIndia();}
-function renderIndia(){saveState();const v=IV[IS.step];if(!v)return;let html=`<div class="step-badge"><span class="step-num">${v.label||'Indien'}</span><span class="step-phase">Phase VII</span></div><div class="step-title">${v.title}</div>`;if(IS.evTotal>0&&!['summary','storm'].includes(IS.step))html+=`<div class="ev-cnt">Ereignis ${IS.evDone} / ${IS.evTotal}</div>`;html+=`<div class="card">${v.render()}</div>`;$('M').innerHTML=html;$('H-ph').textContent='Phase VII · Indien';const tc=$('tab-content');if(tc)tc.scrollTop=0;if(IS.step==='ev_ausland')setTimeout(auslandUpdate,50);switchTab('guide');}
+function renderIndia(){saveState();const v=IV[IS.step];if(!v)return;let html=`<div class="step-badge"><span class="step-num">${v.label||'Indien'}</span><span class="step-phase">Phase VII</span></div><div class="step-title">${v.title}</div>`;if(IS.evTotal>0&&!['summary','storm'].includes(IS.step))html+=`<div class="ev-cnt">Ereignis ${IS.evDone} / ${IS.evTotal}</div>`;html+=`<div class="card">${v.render()}</div>`+histBox(histKey(IS.step));$('M').innerHTML=html;$('H-ph').textContent='Phase VII · Indien';const tc=$('tab-content');if(tc)tc.scrollTop=0;if(IS.step==='ev_ausland')setTimeout(auslandUpdate,50);switchTab('guide');}
 function iGo(key,tmp){IS.step=key;if(tmp)IS.temp=tmp;saveState();renderIndia();}
 function tLoss(isInv,after){IS.lostReg=(IS.lostReg||0)+1;IS.isInv=isInv;IS._afterLoss=after||'el_march';IS.step='region_loss';saveState();renderIndia();}
 function afterLoss(){const n=IS._afterLoss||'el_march';IS._afterLoss=null;IS.isInv=false;iGo(n);}
@@ -2360,10 +2377,10 @@ const IV={
 storm:{title:'Sturmwürfel & Stürme',label:'Schritt 1',render:()=>`
 ${evOverview()}
 <h3>Sturmwürfel werfen</h3>
-${bi('Drei Stürme: in <strong>allen</strong> Seeregionen würfeln. Die Zahl auf dem Würfel = Anzahl der Ereignisse.')}
+${bi('Drei Stürme: in <strong>allen</strong> Seeregionen würfeln. Die Zahl auf dem Sturmwürfel (1 bis 4) bestimmt, wie viele Ereignisse folgen.')}
 ${bw('Nur <strong>blaue Spieler-Schiffe</strong>! Charter und Kompanie-Schiffe nicht betroffen.')}
 ${dt([['1–2','Nichts.'],['3–4','Schiff auf Schaden-Seite drehen. Bereits beschädigt → zurück auf Werft (<strong>reparierte Seite</strong>).'],['5–6','Sofort zurück auf Werft – <strong>reparierte (nicht-erschöpfte) Seite!</strong>']])}
-<h3>Wie viele Ereigniskarten?</h3>
+<h3>Wie viele Ereignisse? (Zahl auf dem Sturmwürfel: 1–4)</h3>
 <div class="storm-cnt-grid">
   <button class="storm-cnt-btn" onclick="IS.evTotal=1;IS.evDone=1;IS.fromStorm=false;IS.step='draw';renderIndia()">
     <span class="storm-cnt-ic">①</span>
@@ -2375,6 +2392,10 @@ ${dt([['1–2','Nichts.'],['3–4','Schiff auf Schaden-Seite drehen. Bereits bes
   </button>
   <button class="storm-cnt-btn" onclick="IS.evTotal=3;IS.evDone=1;IS.fromStorm=false;IS.step='draw';renderIndia()">
     <span class="storm-cnt-ic">③</span>
+    <span class="storm-cnt-lbl">Ereignisse</span>
+  </button>
+  <button class="storm-cnt-btn" onclick="IS.evTotal=4;IS.evDone=1;IS.fromStorm=false;IS.step='draw';renderIndia()">
+    <span class="storm-cnt-ic">④</span>
     <span class="storm-cnt-lbl">Ereignisse</span>
   </button>
 </div>`},
