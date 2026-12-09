@@ -104,3 +104,9 @@ Korrigiert bzw. ergänzt: Ehegatten-Rabatte, Prestige-Karten (nehmen oder abwerf
 ### Version 3.3
 - Sturmwürfel: bis zu **4 Ereignisse** wählbar (Zahl auf dem Würfel 1–4)
 - **📜 Historischer Hintergrund** bei jedem Spielführer-Schritt und jedem Ereignis in Indien (ausklappbar); in den Einstellungen unter „Anzeige“ ein-/ausschaltbar
+
+### Version 3.4
+- Neue Referenz-Tabs **🧭 Aufbau** (Aufbau 1–13, Familien-Aufbaukarten, Szenarien, Draft-Variante, Cash Flow, begrenzte Materialien, Firmen-Urkunde) und **🤖 Solo & 2er** (Krone, Knopf, Schwierigkeit, KI-Karten, Gefallen). Das Handbuch der Krone selbst ist nicht enthalten.
+- **iPad/Tablet:** seitliche Navigation (ab 768 px), größere Schrift, zentrierte Lesespalte
+- Farbgestaltung an das Cover angepasst (Karmesin, Gold, Pergament; Dunkelmodus mit Gold-Akzent)
+- Fehler behoben: Literatur-Tab lag außerhalb der Referenz; dunkle Karten im hellen Modus; Akkordeon-Pfeile; Würfeltabelle

@@ -990,6 +990,71 @@ body.dark .btn-p,body.dark .w-start-btn,body.dark .eoc-next-btn,body.dark .guide
 body.no-hist .hist-acc{display:none}
 .hist-acc .hist{font-size:.95rem;line-height:1.55;font-style:italic}
 @media (max-width:360px){.storm-cnt-grid{grid-template-columns:1fr 1fr}}
+
+/* ══════════ DESIGN v4: Cover-Palette, iPad-Layout ══════════ */
+:root{--bg:#f6eee0;--bg2:#ece1cb;--surface:#fffcf6;--surface2:#f9f1e2;--ink:#241612;--ink2:#4a352c;--ink3:#74604f;
+--gold:#b0802a;--gold-l:#d4a845;--gold-d:#7d5a18;--red:#7d0f1f;--red-l:#a3122a;--red-bg:#fdeeee;
+--border:rgba(125,15,31,.22);--border-s:rgba(125,15,31,.13);--chrome:rgba(250,244,231,.9);--chrome-line:rgba(125,15,31,.24);
+--on-chrome:#2a1410;--on-chrome-2:#74604f;--shadow:0 1px 3px rgba(60,20,10,.10),0 6px 18px rgba(60,20,10,.07)}
+body.dark{--bg:#140b0a;--bg2:#1d110f;--surface:#251614;--surface2:#1b100e;--ink:#f6ecdc;--ink2:#dccdb4;--ink3:#ad9782;
+--border:rgba(232,192,96,.28);--border-s:rgba(232,192,96,.16);--red-l:#e0606b;--chrome:rgba(20,11,10,.9);--chrome-line:rgba(232,192,96,.22);
+--on-chrome:#f6ecdc;--on-chrome-2:#ad9782;--shadow:0 1px 3px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4)}
+html:has(body.dark){background:#140b0a}
+body.dark .overlay-sheet,body.dark .guided-sheet{background:var(--surface)}
+.card{box-shadow:var(--shadow);border-color:var(--border-s)}
+.step-title{color:var(--ink)}
+.ref-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ref-tabs::-webkit-scrollbar{display:none}
+.ref-tab{white-space:nowrap}
+#W>*{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
+/* Tablets / iPad: seitliche Navigation (Regular-Width) */
+@media (min-width:768px){
+ html{font-size:112.5%}
+ #A[style*="flex"]{display:grid!important;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+ #A>header,#A>.prog{grid-column:1/-1}
+ #A>.tab-bar{grid-column:1;grid-row:3;flex-direction:column;justify-content:flex-start;gap:6px;padding:14px 8px;
+   border-top:0;border-right:.5px solid var(--chrome-line)}
+ #A>.tab-bar .tab-btn{flex:0 0 auto;min-height:76px;border-radius:16px}
+ #A>.tab-bar .tab-btn.active{background:rgba(163,18,42,.10)}
+ body.dark #A>.tab-bar .tab-btn.active{background:rgba(232,192,96,.14)}
+ #A>.tab-content{grid-column:2;grid-row:3}
+ #A>.guide-nav{grid-column:2}
+ .tab-panel{max-width:780px;padding:22px 30px 48px}
+ .tab-btn .t-lbl{font-size:.7rem}
+}
+@media (min-width:1100px){.tab-panel{max-width:880px}}
+@media (min-width:768px) and (orientation:landscape){.tab-panel{max-width:820px}}
+
+/* ══════════ DESIGN v5: konsistente Flächen (hell/dunkel) ══════════ */
+.step-checklist-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px}
+.step-checklist-card .scl-phase{color:var(--accent)}
+.scl-dot{color:var(--ink3)}.scl-title-txt{color:var(--ink)}
+.scl-divider{background:var(--border-s)}.scl-label{color:var(--ink3)}
+.step-cl li{color:var(--ink2);border-bottom:1px solid var(--border-s);font-size:1rem}
+.step-cl strong{color:var(--ink)}
+.step-cl li.done{color:var(--ink3);opacity:.75}
+.scl-circle{border-color:var(--ink3)}
+.step-cl li.done .scl-circle{background:var(--accent);border-color:var(--accent);color:#fff}
+body.dark .step-cl li.done .scl-circle{color:#1a110a}
+.scl-hint{color:var(--ink3)}
+.scl-reset,.scl-mark-all{color:var(--accent);border-color:var(--border)}
+.strat-acc,.hist-acc{background:var(--surface);border:1px solid var(--border-s);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+.strat-acc .acc-hd,.hist-acc .acc-hd,.strat-acc.open .acc-hd{background:transparent;color:var(--ink);font-family:var(--sans);font-size:.95rem;font-weight:600;border-bottom:0}
+.strat-acc .acc-hd .ic,.hist-acc .acc-hd .ic{color:var(--accent)}
+.strat-acc .acc-bd,.hist-acc .acc-bd{background:transparent;padding:2px 14px 14px}
+.strat-acc .acc-bd p{color:var(--ink2);font-size:.95rem}.strat-acc .acc-bd strong{color:var(--ink)}
+.strat-acc .acc-bd .hist{color:var(--ink3);border-top:1px solid var(--border-s);font-size:.9rem}
+.hist-acc .acc-bd .hist{color:var(--ink2);border:0;margin:0;padding:0}
+.acc-hd .ic{width:auto;height:auto;margin:0 0 0 auto;display:inline-block}
+.dt-v{display:block}
+.eoc-next-btn .eoc-arrow{display:none}
+.tab-btn.active .t-lbl{color:var(--accent)}
+
+#W>img.w-seal{width:132px;height:132px;max-width:132px;object-fit:cover}
+.tog-sl{background:var(--bg2);border:1px solid var(--border)}
+.tog-sl::before{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tog input:checked+.tog-sl{background:var(--accent);border-color:var(--accent)}
+.tog input:checked+.tog-sl::before{background:#fff}
+.tog-lbl,.w-qs-lbl{color:var(--ink)}
 </style>
 <link rel="apple-touch-startup-image" href="splash/1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -1098,6 +1163,8 @@ body.no-hist .hist-acc{display:none}
         <button class="ref-tab" data-tab="indien" onclick="refTab('indien')">🐘 Indien</button>
         <button class="ref-tab" data-tab="begriffe" onclick="refTab('begriffe')">📚 Begriffe</button>
         <button class="ref-tab" data-tab="wertung" onclick="refTab('wertung')">🏆 Wertung</button>
+        <button class="ref-tab" data-tab="aufbau" onclick="refTab('aufbau')">🧭 Aufbau</button>
+        <button class="ref-tab" data-tab="solo" onclick="refTab('solo')">🤖 Solo &amp; 2er</button>
         <button class="ref-tab" data-tab="literatur" onclick="refTab('literatur')">📚 Literatur</button>
       </div>
       <div class="ref-no-results" id="ref-no-results">Keine Treffer gefunden.</div>
@@ -1217,11 +1284,27 @@ body.no-hist .hist-acc{display:none}
           <div class="box box-i"><strong>Macht-Leiste:</strong> Die untersten zwei Felder der Leiste geben 0 Macht. Je höher ein Marker, desto mehr Macht pro Einheit.</div>
         </div>
       </div>
-      </div><!-- /panel-ref -->
-
-      <!-- TAB 3: STRATEGIE -->
-
-      <div class="ref-tab-panel" id="reftab-literatur">
+      <div class="ref-tab-panel" id="reftab-aufbau">
+<div class="ref-item"><h3>Aufbau (Schritte 1–13)</h3><ol><li>Spielplan und Schachteln mit den Spielmaterialien bereitlegen.</li><li>Indien-Ereignis-Scheiben mischen und neben den Plan legen.</li><li>Lokale Allianzen in die Armeefelder legen.</li><li>Rotes Holzteil auf Feld „5“ der Kompanie-Vermögen-Leiste.</li><li>Die 4 Macht-Marker auf die vorgesehenen Felder der Machtleiste.</li><li>Jede Person nimmt ein Familienset samt Familienablage; Punktemarker auf „0“ der Punkteleiste.</li><li>Turm-Ebenen, Kuppeln und Flaggen rechts neben den Plan.</li><li>Gesetz-, Ämter-, Prestige-, Erpressungs- und Aufbau-Karten bereitlegen.</li><li>Jeden „Kontrolle/Beute“-Marker mit der £-Seite nach oben in die passende Region legen.</li><li><strong>Szenario wählen</strong> und der Szenario-Karte folgen: Materialien nehmen, Leisten markieren, Regionen in Indien bestücken, schwarze Figur auf das Jahr der Rundenleiste, Arm des Premierministers auf das Datum drehen.</li><li>Übrige Ämterkarten neben den Plan legen.</li><li><strong>London-Season-Auslage:</strong> Prestige- und Erpressungs-Karten mischen, 3 zufällig auslegen (Prestige offen, Erpressung verdeckt).</li><li>Übrige Gesetz-Karten mischen und verdeckt neben den Plan legen.</li></ol></div>
+<div class="ref-item"><h3>Familien-Aufbaukarten</h3><ul><li>Karten des Szenario-Jahres mischen. <strong>5 Spieler:</strong> +3 zufällige „Extra“-Karten. <strong>6 Spieler:</strong> alle 6 „Extra“-Karten.</li><li>Zufällig und gleichmäßig verteilen. Jede Familie nimmt alles, was auf ihren Karten steht.</li><li>Amt: ein Familienmitglied auf das Amt legen und die Ämterkarte nehmen. Kommandanten kommen auf das passende Armeefeld (sie haben keine Ämterkarte).</li><li>Geld aus der Bank nehmen.</li><li><strong>Werft:</strong> Schiff auf die Seeregion oder, solange nicht ausgerüstet, auf die Werft legen.</li><li><strong>Luxusgut:</strong> nehmen und die Punkte zu Beginn um 2 je Luxusgut erhöhen.</li><li><strong>Betrieb:</strong> einen Betrieb nehmen.</li><li><strong>Kollegium:</strong> ein Familienmitglied ins Kollegium legen – es zählt als Kompanie-Anteil.</li><li>Jede Familie hat: Familienablage, Familienmitglieder, 5 Versprechen-Karten und (bei Deregulierung) Firmen-Würfelchen und Strategie-Karten.</li></ul></div>
+<div class="ref-item"><h3>Draft-Variante</h3><p>Statt die Aufbaukarten zufällig zu verteilen: Jede Person erhält ihre Karten, wählt eine aus und gibt die übrigen nach links weiter. Wiederholen, bis keine Karten mehr übrig sind.</p></div>
+<div class="ref-item"><h3>Szenarien</h3><ul><li><strong>1710 – Frühe Kompanie:</strong> für die erste Partie.</li><li><strong>1758 – Belastungsprobe:</strong> für Erfahrene. Die Kompanie hat das Monopol, es kann aber gebrochen werden und private Firmen können nach Indien kommen.</li><li><strong>1813 – Freier Markt:</strong> für Fortgeschrittene. Die Kompanie beginnt ohne Monopol, jede Person kann eine eigene Handelsfirma eröffnen. Besonders gut zu fünft oder sechst.</li><li><strong>Langes 1710:</strong> beginnt wie 1710, erlaubt aber die Deregulierung. Bis zu 8 Runden, oft doppelt so lange.</li></ul></div>
+<div class="ref-item"><h3>Cash Flow – wo Geld liegt</h3><ul><li>Geld liegt immer an einem bestimmten Ort und darf nur dort ausgegeben werden.</li><li><strong>Familienvermögen:</strong> Familienaktionen, Ruhestand, Unterhalt, Steuern, Verhandlungen.</li><li><strong>Geld auf einem Kompanie-Amt:</strong> darf nur von diesem Amt ausgegeben werden.</li><li>Zusatzeinkommen für Ämter ist in der Regel grün markiert.</li></ul></div>
+<div class="ref-item"><h3>Begrenzte Materialien</h3><ul><li>Die meisten Materialien sind begrenzt. Ist ein Vorrat leer, führt ihr die Aktion nur so weit aus, wie das Material reicht.</li><li><strong>Behelfsmaterial erlaubt:</strong> Geld, „Trophäe/beschlossenes Gesetz“-Marker, Würfel, Regimenter.</li><li><strong>Unbegrenzt:</strong> Kompanie-Vermögen, Punkteleiste, Wahlleiste.</li></ul></div>
+<div class="ref-item"><h3>Spielbereich und Geheimnisse</h3><ul><li>Alles, was einer Person gehört, liegt in ihrem Spielbereich.</li><li>Alle Informationen sind öffentlich – auch der Ablagestapel. <strong>Ausnahme:</strong> verdeckte Erpressungs-Karten.</li></ul></div>
+<div class="ref-item"><h3>Firmen-Urkunde (Kurzüberblick)</h3><ul><li><strong>Firmen-Phase:</strong> Schiffe ausrüsten, Investitionen erhalten, Fusion. Am Ende der Firmen-Phase: Strategie festlegen und bieten.</li><li><strong>Handel treiben:</strong> Strategie zeigen und zu Beginn der Präsidentschaftsphase würfeln. Das Einkommen geht ins Vermögen in Indien. Schiffe + 1 = Anzahl der Aufträge, die erfüllt werden dürfen.</li><li>Das Geld aus Investitionen wird nicht ausgezahlt (London-Konto).</li></ul></div>
+</div>
+<div class="ref-tab-panel" id="reftab-solo">
+<div class="box box-i">Das Verhalten der Krone in den einzelnen Phasen steht im separaten <strong>Handbuch der Krone</strong>. Diese Seite enthält die Regeln für Aufbau, Knopf, KI-Karten und Gefallen aus dem Regelheft.</div><div class="ref-item"><h3>Aufbau mit der Krone</h3><ol><li>Die Krone nutzt die Familienablage „Die Krone“.</li><li>Sie erhält die Familienmitglieder zweier Familien (36 statt 18); zuerst immer nur einer Farbe.</li><li>Die 12 Versprechen-der-Krone-Würfelchen gleichmäßig verteilen: Solo je 6, zu zweit je 4 (Krone und Personen).</li><li>Spielreihenfolge: Die Krone sitzt vom Vorsitzenden aus an letzter Stelle – oder vor der Person, die in der Ämterreihe als Nächste dran ist, wenn die Krone selbst den Vorsitz hat.</li></ol></div>
+<div class="ref-item"><h3>Abschluss des Aufbaus</h3><ul><li><strong>Solo:</strong> Die Krone zählt wie zwei Personen. 12 Aufbaukarten mischen, 3 ziehen, 1 behalten, 2 an die Krone. Das noch 3× wiederholen (du: 4 Karten, Krone: 8). Variante: 4 zufällige Karten für dich, 8 für die Krone.</li><li><strong>Zu zweit:</strong> Aufbau wie zu dritt, die Krone zählt als eine Familie. 12 Aufbaukarten mischen, je 3 ziehen, je 2 behalten, 1 an die Krone. Noch einmal wiederholen (jede Seite 4 Karten).</li></ul></div>
+<div class="ref-item"><h3>Der Knopf (2 Personen)</h3><ul><li>Ein beliebiges Objekt zum Knopf bestimmen. Er geht an die Person rechts (im Uhrzeigersinn) oder links der Krone, je nachdem, wohin der Finger auf der KI-Karte zeigt.</li><li>Muss die Krone zwischen den Personen wählen, wählt sie die Person mit dem Knopf. Auch Zweifel über die Reihenfolge werden zu Gunsten dieser Person aufgelöst.</li><li>Hat der Knopf bei einer Entscheidung geholfen, geht er an die andere Person. Er kann auch Teil eines Tausches sein.</li></ul></div>
+<div class="ref-item"><h3>Schwierigkeitsgrad</h3><ul><li><strong>Lernpartie:</strong> Jede Person erhält 5 Versprechen-Karten, mit denen Versprechen-Würfelchen erworben werden können.</li><li><strong>Normal:</strong> keine Versprechen-Karten zum Handeln mit Würfelchen.</li><li><strong>Schwer:</strong> wie Normal, die Krone erhält 4 weitere Versprechen-Würfelchen (zu zweit 2 von jeder Person).</li><li><strong>Experte:</strong> wie Schwer, die Krone erhält zusätzlich 3 Aufbaukarten.</li></ul></div>
+<div class="ref-item"><h3>Vor Spielbeginn</h3><p>KI-Karten mischen und verdeckt stapeln. Oberste Karte offen rechts neben den Stapel legen. Den Geschäftsklima-Marker (ein unbenutzter Chancen-Marker) auf der Familienablage der Krone auf das Symbol der offenen KI-Karte setzen.</p></div>
+<div class="ref-item"><h3>KI-Karten lesen</h3><ul><li><strong>Präsidentschaft wählen:</strong> Die Krone nimmt die Präsidentschaft auf der Rückseite der obersten Stapelkarte, auf die der schwarze Pfeil zeigt; ungeeignet oder zweite nötig: der weiße Pfeil; dann die dritte.</li><li><strong>Richtung:</strong> die, auf die der schwarze Finger zeigt.</li><li><strong>Karte aus der Auslage (3 Karten):</strong> die im oberen Bereich der KI-Karte angezeigte; nicht verfügbar: die nächste rechts daneben (bei Bedarf wieder links beginnen).</li><li><strong>Geschäftsklima ändern:</strong> Wird es durch die Aktionen des Vorsitzenden geändert, gilt die Tabelle auf der offenen KI-Karte. Bevor das neue Klima nach einer neuen KI-Karte eingestellt ist, darf der Spielstatus nicht verändert werden.</li><li><strong>Region wählen:</strong> nach der Prioritätsliste unten auf der offenen KI-Karte, von links nach rechts.</li></ul></div>
+<div class="ref-item"><h3>Gefallen und Versprechen-Würfelchen</h3><ul><li>Versprechen-Würfelchen werden mit der Krone in einem geschlossenen Kreislauf durch Gefallen getauscht. <span style="color:var(--red-l)"><strong>Rot hinterlegt:</strong></span> du gibst Würfelchen an die Krone. <strong>Blau hinterlegt:</strong> die Krone muss dir Würfelchen geben.</li><li>Gefallen stehen nur in der angegebenen Phase oder dem angegebenen Schritt zur Verfügung.</li><li>Du darfst Gefallen beliebig oft ausführen, aber nur, wenn du sie vollständig bezahlen kannst. Hat die Krone nicht genug Würfelchen, darfst du den Gefallen trotzdem ausführen.</li><li>Gefallen von der Familienablage der Krone kannst du jederzeit im dort genannten Zeitfenster nutzen.</li><li>Dunkel hinterlegte Gefallen mit dickem Rand <strong>müssen</strong> ausgeführt werden, sobald ihre Bedingung erfüllt ist.</li><li>Zu zweit können Würfelchen auch verhandelt und als Teil einer Abmachung getauscht werden.</li></ul></div>
+<div class="ref-item"><h3>Die Krone: Klarstellungen</h3><ul><li><strong>„Am meisten“:</strong> mehr oder gleich viel wie die Vergleichsgrößen, aber mindestens eins. <strong>„Am wenigsten“:</strong> weniger oder gleich viel oder null.</li><li>Hat die Krone mehrere Optionen, entscheidest du (Solo) bzw. die Person mit dem Knopf.</li><li>„Längste“ oder „kürzeste“ Handelsroute: die maximale Zahl an Aufträgen, die ein Präsident in einer Aktion erfüllen könnte, unabhängig von der Schiffszahl.</li></ul></div>
+</div>
+<div class="ref-tab-panel" id="reftab-literatur">
         <div class="ref-item">
           <h3>Weiterführende Literatur (laut Spielregel S. 48)</h3>
           <ul>
@@ -1235,7 +1318,11 @@ body.no-hist .hist-acc{display:none}
           <div class="box box-i" style="margin-top:10px"><em>John Company ist ein Werk historischer Fiktion. Es enthüllt sein Sujet und ermutigt Spieler, tiefer zu graben.</em></div>
         </div>
       </div>
-    <div class="tab-panel" id="panel-strategy">
+    </div><!-- /panel-ref -->
+
+      <!-- TAB 3: STRATEGIE -->
+
+      <div class="tab-panel" id="panel-strategy">
       <div class="sec-head">Die drei Geldsphären</div>
       <div class="card" style="padding:12px 14px;margin-bottom:10px">
         <p style="font-size:.9rem;color:var(--ink2);line-height:1.7;margin-bottom:0">In <em>John Company</em> ist Geld nicht einfach eine Ressource, sondern ein <strong>Instrument der Verflechtung</strong>. Der Historiker John Keay beschreibt die EIC als „Staat im Staate" – eine Handelsgesellschaft mit eigener Armee, eigenem Geldwesen und eigener Steuerpolitik. Der schottische Nabob John Johnstone kehrte 1765 mit einem Vermögen von £300.000 nach Schottland zurück. <em>Wer versteht, wie Geld zwischen den drei Sphären wandert, beherrscht das Spiel.</em></p>

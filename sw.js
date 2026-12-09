@@ -1,6 +1,6 @@
 /* John Company 2E – Service Worker v3
    HTML: Netzwerk zuerst (Updates kommen an), sonst Cache · Assets: Cache zuerst */
-const CACHE='jc2e-v3.3';
+const CACHE='jc2e-v3.4';
 const ASSETS=['./','./index.html','./manifest.json','./icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{})))));
